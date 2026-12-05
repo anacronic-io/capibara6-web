@@ -158,6 +158,47 @@ details p { color: var(--muted); margin: .8rem 0 0; }
 .footer-inner a { color: var(--muted); }
 .footer-inner a:hover { color: var(--text); }
 
+/* Product tour */
+.tour-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 4rem;
+}
+.tour-item.reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.tour-item.reverse .tour-shot { order: 2; }
+.tour-shot {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(99, 102, 241, .08);
+  transition: transform .2s ease, border-color .2s ease;
+}
+.tour-shot:hover { transform: translateY(-3px); border-color: rgba(99, 102, 241, .45); }
+.tour-shot img { display: block; width: 100%; height: auto; }
+.tour-item.phone { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.tour-item.phone .tour-shot {
+  justify-self: center;
+  width: min(300px, 100%);
+  border: 10px solid #1b1b22;
+  border-radius: 38px;
+}
+.tour-step {
+  display: inline-block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .85rem;
+  color: var(--teal);
+  margin-bottom: .6rem;
+}
+.tour-text h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+.tour-text p { color: var(--muted); }
+.tour-points { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+.tour-points li { position: relative; padding-left: 1.6rem; color: var(--text); }
+.tour-points li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+.tour-note { margin-top: 3rem; text-align: center; color: var(--muted); font-size: .9rem; }
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -166,6 +207,8 @@ details p { color: var(--muted); margin: .8rem 0 0; }
   .header-actions { margin-left: auto; }
 }
 @media (max-width: 720px) {
+  .tour-item, .tour-item.reverse, .tour-item.phone { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .tour-item.reverse .tour-shot { order: 0; }
   .grid-3, .steps, .checks { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .hero { padding-top: 3rem; }

@@ -2,6 +2,37 @@
   var en = {
     'skip': 'Skip to content',
     'nav.how': 'How it works',
+    'nav.tour': 'Product',
+    'tour.title': 'A look inside',
+    'tour.lead': 'A tour of the app: what you see when you sign in, how it shows what it did and where every tool lives.',
+    'tour.note': 'App screenshots with sample data.',
+    'tour.start.alt': 'Capibara6 start screen with suggested tasks',
+    'tour.start.t': 'Start with a task, not a blank page',
+    'tour.start.d': 'When you sign in you see real tasks ready to use: email, WhatsApp, CRM, invoices, reports and dashboards. Pick one and the message fills in; just change what is in brackets.',
+    'tour.start.p1': 'Sample tasks for every area of your business',
+    'tour.start.p2': 'Your connected tools, always in view',
+    'tour.start.p3': 'Type in your own words or dictate by voice',
+    'tour.plan.alt': 'Capibara6 reply with its verifiable plan expanded',
+    'tour.plan.t': 'Every answer shows what it did',
+    'tour.plan.d': 'Capibara6 does more than reply. Open the plan and you see every step: the tool it used, with which data and how long it took. If something fails, it tells you.',
+    'tour.plan.p1': 'Verifiable plan with its steps and results',
+    'tour.plan.p2': 'Helpful suggestions below, like automating what you repeat',
+    'tour.plan.p3': 'No made-up successes',
+    'tour.tools.alt': 'Capibara6 Tools menu',
+    'tour.tools.t': 'Every tool, in one menu',
+    'tour.tools.d': 'The Tools button gathers everything you can do, each with a name and a one-line explanation: WhatsApp, agent teams, model comparison, search your documents, automations and code.',
+    'tour.tools.p1': 'Switches for swarm mode and document search',
+    'tour.tools.p2': 'Export a conversation or start over',
+    'tour.integrations.alt': 'Capibara6 integrations panel',
+    'tour.integrations.t': 'Connect your business in minutes',
+    'tour.integrations.d': 'The sidebar tells you what is connected and what is not. Click Connect and add Google Workspace, your CRM, WhatsApp, Odoo with VeriFactu or Mautic from a single panel.',
+    'tour.integrations.p1': 'Each user connects their own accounts',
+    'tour.integrations.p2': 'Agent teams and system status always at hand',
+    'tour.mobile.alt': 'Capibara6 on a mobile phone',
+    'tour.mobile.t': 'On your phone too',
+    'tour.mobile.d': 'The same experience on your phone: suggested tasks, tools and verifiable answers, with an interface designed for one-handed use.',
+    'tour.mobile.p1': 'The same tools as on desktop',
+    'tour.mobile.p2': 'Menus adapted to small screens',
     'nav.integrations': 'Integrations',
     'nav.deploy': 'Deployment',
     'nav.security': 'Security',
@@ -115,6 +146,9 @@
   var nodes = document.querySelectorAll('[data-i18n]');
   var es = {};
   nodes.forEach(function (n) { es[n.getAttribute('data-i18n')] = n.innerHTML; });
+  var altNodes = document.querySelectorAll('[data-i18n-alt]');
+  var esAlt = {};
+  altNodes.forEach(function (n) { esAlt[n.getAttribute('data-i18n-alt')] = n.getAttribute('alt'); });
   var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
   var esAria = {};
   ariaNodes.forEach(function (n) { esAria[n.getAttribute('data-i18n-aria')] = n.getAttribute('aria-label'); });
@@ -127,6 +161,13 @@
     nodes.forEach(function (n) {
       var k = n.getAttribute('data-i18n');
       if (dict[k] !== undefined) n.innerHTML = dict[k];
+    });
+    altNodes.forEach(function (n) {
+      var k = n.getAttribute('data-i18n-alt');
+      var v = lang === 'en' ? en[k] : esAlt[k];
+      if (!v) return;
+      n.setAttribute('alt', v);
+      if (n.parentElement) n.parentElement.setAttribute('aria-label', v);
     });
     ariaNodes.forEach(function (n) {
       var k = n.getAttribute('data-i18n-aria');
