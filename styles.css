@@ -60,6 +60,7 @@ code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8em; 
   border-radius: 8px; padding: .35rem .6rem; font: inherit; font-size: .85rem; cursor: pointer;
 }
 .lang:hover { color: var(--text); border-color: var(--muted); }
+a.lang { display: inline-block; text-decoration: none; line-height: 1.4; }
 
 /* Buttons */
 .btn {

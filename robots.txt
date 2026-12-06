@@ -1,4 +1,7 @@
+# Capibara6 — https://capibara6.com
 User-agent: *
 Allow: /
+# Scripts de generación de la web, no son contenido.
+Disallow: /tools/
 
 Sitemap: https://capibara6.com/sitemap.xml

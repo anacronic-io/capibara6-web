@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- seo:start (lo genera tools/build.js; no editar a mano) -->
   <title>Capibara6 — Agentes de IA que hacen trabajo real para tu empresa</title>
-  <meta name="description" content="Capibara6 es una plataforma de agentes de IA para empresas: un solo chat conectado a Google Workspace, WhatsApp, CRM, ERP con VeriFactu y automatización de marketing, con respuestas basadas en resultados reales. Acceso próximamente; demos bajo petición." />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="Agentes de IA para empresas: un chat que envía correos, actualiza tu CRM, factura con VeriFactu y responde por WhatsApp, con resultados verificables." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://capibara6.com/" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-
+  <link rel="alternate" hreflang="es" href="https://capibara6.com/" />
+  <link rel="alternate" hreflang="en" href="https://capibara6.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://capibara6.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://capibara6.com/" />
   <meta property="og:site_name" content="Capibara6" />
@@ -24,23 +23,132 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Capibara6 — Agentes de IA que hacen trabajo real para tu empresa" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Capibara6 — Agentes de IA que hacen trabajo real para tu empresa" />
+  <meta name="twitter:description" content="Un solo chat conectado a las herramientas de tu empresa, con respuestas basadas en lo que de verdad ha pasado. SaaS, on-premise o híbrido." />
   <meta name="twitter:image" content="https://capibara6.com/og-image.png" />
-
-  <link rel="stylesheet" href="styles.css?v=00fe97e0" />
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Capibara6",
-    "url": "https://capibara6.com/",
-    "image": "https://capibara6.com/icon-512.png",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web, Linux (on-premise)",
-    "description": "Multi-tenant AI agent platform for businesses, anchored to real tool results.",
-    "publisher": { "@type": "Organization", "name": "Anachroni", "url": "https://anachroni.co" }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://capibara6.com/#org",
+        "name": "Anachroni",
+        "url": "https://anachroni.co",
+        "email": "info@anachroni.co",
+        "logo": "https://capibara6.com/icon-512.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://capibara6.com/#website",
+        "name": "Capibara6",
+        "url": "https://capibara6.com/",
+        "inLanguage": [
+          "es",
+          "en"
+        ],
+        "publisher": {
+          "@id": "https://capibara6.com/#org"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://capibara6.com/#webpage",
+        "url": "https://capibara6.com/",
+        "name": "Capibara6 — Agentes de IA que hacen trabajo real para tu empresa",
+        "description": "Agentes de IA para empresas: un chat que envía correos, actualiza tu CRM, factura con VeriFactu y responde por WhatsApp, con resultados verificables.",
+        "inLanguage": "es",
+        "isPartOf": {
+          "@id": "https://capibara6.com/#website"
+        },
+        "about": {
+          "@id": "https://capibara6.com/#app"
+        },
+        "primaryImageOfPage": "https://capibara6.com/og-image.png"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://capibara6.com/#app",
+        "name": "Capibara6",
+        "url": "https://capibara6.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Linux (on-premise)",
+        "description": "Plataforma de agentes de IA para empresas: un chat conectado a Google Workspace, WhatsApp, CRM, ERP con VeriFactu y automatización de marketing, con respuestas basadas en resultados reales de cada herramienta.",
+        "featureList": [
+          "Planes verificables con los pasos y resultados de cada herramienta",
+          "Varias tareas a la vez con progreso en directo, prioridad y cancelación",
+          "Equipos de agentes y ejecución de código en sandbox",
+          "Integración con Google Workspace, WhatsApp, Twenty CRM, Odoo con VeriFactu, Mautic y n8n",
+          "Espacio aislado por usuario y memoria auditable",
+          "Despliegue SaaS, on-premise o híbrido"
+        ],
+        "screenshot": [
+          "https://capibara6.com/tour/inicio.jpg",
+          "https://capibara6.com/tour/respuesta-plan.jpg",
+          "https://capibara6.com/tour/tareas.jpg"
+        ],
+        "image": "https://capibara6.com/icon-512.png",
+        "publisher": {
+          "@id": "https://capibara6.com/#org"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://capibara6.com/#faq",
+        "inLanguage": "es",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuándo podré usarlo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Estamos en beta cerrada. Si quieres probarlo con tu equipo, pide una demo y te avisaremos en cuanto abramos más plazas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Mis datos salen de mi empresa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depende de cómo lo despliegues. En SaaS, solo las peticiones al modelo de IA. En on-premise sin conexión, ninguno: todo se queda en tu red."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué modelos de IA usa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Varios proveedores en la nube y modelos open source locales. Si uno no responde, pasa automáticamente al siguiente."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Necesito GPU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No para SaaS ni para el modo híbrido con modelos en la nube. En on-premise con modelos locales recomendamos una GPU."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Sirve para la facturación con VeriFactu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Capibara6 emite facturas a través de Odoo con el módulo VeriFactu de la AEAT."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
+  <!-- seo:end -->
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="/styles.css?v=854136e1" />
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -50,7 +158,7 @@
       <a href="#top" class="brand">
         <img src="/brand/capibara6-logo-dark-bg.svg" alt="Capibara6" width="134" height="28" />
       </a>
-      <nav class="nav" aria-label="Principal">
+      <nav class="nav" aria-label="Principal" data-i18n-aria="nav.label">
         <a href="#como-funciona" data-i18n="nav.how">Cómo funciona</a>
         <a href="#recorrido" data-i18n="nav.tour">Producto</a>
         <a href="#integraciones" data-i18n="nav.integrations">Integraciones</a>
@@ -59,7 +167,7 @@
         <a href="#faq" data-i18n="nav.faq">Preguntas</a>
       </nav>
       <div class="header-actions">
-        <button class="lang" type="button" id="lang-toggle" aria-label="Change language to English">EN</button>
+        <a class="lang" id="lang-switch" href="/en/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
         <a class="btn btn-primary btn-sm" href="#acceso" data-i18n="cta.demo">Solicitar demo</a>
       </div>
     </div>
@@ -340,6 +448,6 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=3fb84c8b"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

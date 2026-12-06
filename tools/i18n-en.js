@@ -1,5 +1,8 @@
-(function () {
-  var en = {
+// Textos en inglés de la landing. Solo los usa tools/build.js para generar
+// /en/index.html a partir de index.html (la fuente en español).
+'use strict';
+
+const en = {
     'skip': 'Skip to content',
     'nav.how': 'How it works',
     'nav.tour': 'Product',
@@ -136,75 +139,32 @@
     'a5': 'Yes. Capibara6 issues invoices through Odoo with the AEAT VeriFactu module.',
     'foot.by': 'Capibara6 is a product by',
     'foot.legal': 'Legal notice',
-    'foot.privacy': 'Privacy'
-  };
+    'foot.privacy': 'Privacy',
+    'nav.label': 'Main'
+};
 
-  var meta = {
-    es: {
-      title: document.title,
-      description: document.querySelector('meta[name="description"]').content,
-      mail: 'mailto:info@anachroni.co?subject=Demo%20de%20Capibara6',
-      toggle: 'EN',
-      toggleLabel: 'Change language to English'
-    },
-    en: {
-      title: 'Capibara6 — AI agents that do real work for your business',
-      description: 'Capibara6 is an AI agent platform for businesses: one chat connected to Google Workspace, WhatsApp, CRM, ERP with VeriFactu and marketing automation, with answers based on real results. Access coming soon; demos on request.',
-      mail: 'mailto:info@anachroni.co?subject=Capibara6%20demo%20request',
-      toggle: 'ES',
-      toggleLabel: 'Cambiar idioma a español'
-    }
-  };
-
-  var nodes = document.querySelectorAll('[data-i18n]');
-  var es = {};
-  nodes.forEach(function (n) { es[n.getAttribute('data-i18n')] = n.innerHTML; });
-  var altNodes = document.querySelectorAll('[data-i18n-alt]');
-  var esAlt = {};
-  altNodes.forEach(function (n) { esAlt[n.getAttribute('data-i18n-alt')] = n.getAttribute('alt'); });
-  var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
-  var esAria = {};
-  ariaNodes.forEach(function (n) { esAria[n.getAttribute('data-i18n-aria')] = n.getAttribute('aria-label'); });
-
-  var toggle = document.getElementById('lang-toggle');
-  var mail = document.getElementById('demo-mail');
-
-  function apply(lang) {
-    var dict = lang === 'en' ? en : es;
-    nodes.forEach(function (n) {
-      var k = n.getAttribute('data-i18n');
-      if (dict[k] !== undefined) n.innerHTML = dict[k];
-    });
-    altNodes.forEach(function (n) {
-      var k = n.getAttribute('data-i18n-alt');
-      var v = lang === 'en' ? en[k] : esAlt[k];
-      if (!v) return;
-      n.setAttribute('alt', v);
-      if (n.parentElement) n.parentElement.setAttribute('aria-label', v);
-    });
-    ariaNodes.forEach(function (n) {
-      var k = n.getAttribute('data-i18n-aria');
-      var v = lang === 'en' ? en[k] : esAria[k];
-      if (v) n.setAttribute('aria-label', v);
-    });
-    var m = meta[lang];
-    document.documentElement.lang = lang;
-    document.title = m.title;
-    document.querySelector('meta[name="description"]').content = m.description;
-    if (mail) mail.href = m.mail;
-    toggle.textContent = m.toggle;
-    toggle.setAttribute('aria-label', m.toggleLabel);
-    try { localStorage.setItem('c6-lang', lang); } catch (e) {}
+// Metadatos de cada idioma (head, Open Graph, JSON-LD).
+const meta = {
+  es: {
+    lang: 'es', locale: 'es_ES', path: '/',
+    title: 'Capibara6 — Agentes de IA que hacen trabajo real para tu empresa',
+    description: 'Agentes de IA para empresas: un chat que envía correos, actualiza tu CRM, factura con VeriFactu y responde por WhatsApp, con resultados verificables.',
+    ogDescription: 'Un solo chat conectado a las herramientas de tu empresa, con respuestas basadas en lo que de verdad ha pasado. SaaS, on-premise o híbrido.',
+    appDescription: 'Plataforma de agentes de IA para empresas: un chat conectado a Google Workspace, WhatsApp, CRM, ERP con VeriFactu y automatización de marketing, con respuestas basadas en resultados reales de cada herramienta.',
+    features: ['Planes verificables con los pasos y resultados de cada herramienta', 'Varias tareas a la vez con progreso en directo, prioridad y cancelación', 'Equipos de agentes y ejecución de código en sandbox', 'Integración con Google Workspace, WhatsApp, Twenty CRM, Odoo con VeriFactu, Mautic y n8n', 'Espacio aislado por usuario y memoria auditable', 'Despliegue SaaS, on-premise o híbrido'],
+    mail: 'mailto:info@anachroni.co?subject=Demo%20de%20Capibara6',
+    switchLabel: 'Read this page in English', switchText: 'EN'
+  },
+  en: {
+    lang: 'en', locale: 'en_US', path: '/en/',
+    title: 'Capibara6 — AI agents that do real work for your business',
+    description: 'AI agents for business: one chat that sends emails, updates your CRM, issues VeriFactu invoices and replies on WhatsApp, with verifiable results.',
+    ogDescription: 'One chat connected to your business tools, with answers based on what actually happened. SaaS, on-premise or hybrid.',
+    appDescription: 'AI agent platform for businesses: one chat connected to Google Workspace, WhatsApp, CRM, ERP with VeriFactu and marketing automation, with answers based on each tool\'s real results.',
+    features: ['Verifiable plans with each tool\'s steps and results', 'Several tasks at once with live progress, priority and cancellation', 'Agent teams and sandboxed code execution', 'Integrations with Google Workspace, WhatsApp, Twenty CRM, Odoo with VeriFactu, Mautic and n8n', 'Isolated workspace per user and auditable memory', 'SaaS, on-premise or hybrid deployment'],
+    mail: 'mailto:info@anachroni.co?subject=Capibara6%20demo%20request',
+    switchLabel: 'Leer esta página en español', switchText: 'ES'
   }
+};
 
-  var saved = null;
-  try { saved = localStorage.getItem('c6-lang'); } catch (e) {}
-  var initial = saved || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
-  if (initial === 'en') apply('en');
-
-  toggle.addEventListener('click', function () {
-    apply(document.documentElement.lang === 'en' ? 'es' : 'en');
-  });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-})();
+module.exports = { en, meta };
