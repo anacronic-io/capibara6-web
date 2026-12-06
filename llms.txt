@@ -28,7 +28,7 @@ Key facts:
 
 ## Company
 
-- [BSC AI Factory](https://www.bsc.es/es/ai-factory): the acceleration programme Capibara6 was selected for, co-funded by the EuroHPC Joint Undertaking.
+- [BSC AI Factory](https://bsc-aifactory.eu/): the acceleration programme Capibara6 was selected for, co-funded by the EuroHPC Joint Undertaking.
 - [Anachroni](https://anachroni.co): the company behind Capibara6. Contact: info@anachroni.co.
 
 ## Optional
