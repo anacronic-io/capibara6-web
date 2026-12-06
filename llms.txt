@@ -11,6 +11,7 @@ Key facts:
 - Tasks: every request runs as a background task. Users can send several requests at once, follow each one's progress live, set a priority for their own queued tasks, cancel them, and the assistant asks before mixing a new request with one still running. Agent teams (CrewAI) and sandboxed code runs (E2B) share the same task list.
 - Memory: it remembers user preferences across sessions in an auditable memory and discards anything that looks like a password or a key.
 - Invoicing: it issues invoices through Odoo with the Spanish tax agency's (AEAT) VeriFactu module.
+- Acceleration: Capibara6 has been selected for the BSC AI Factory Acceleration Programme (Barcelona Supercomputing Center), co-funded by the EuroHPC Joint Undertaking.
 
 ## Website
 
@@ -27,6 +28,7 @@ Key facts:
 
 ## Company
 
+- [BSC AI Factory](https://aifactory.bsc.es/): the acceleration programme Capibara6 was selected for, co-funded by the EuroHPC Joint Undertaking.
 - [Anachroni](https://anachroni.co): the company behind Capibara6. Contact: info@anachroni.co.
 
 ## Optional

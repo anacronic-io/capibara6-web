@@ -153,6 +153,23 @@ details[open] summary::after { content: "−"; }
 details p { color: var(--muted); margin: .8rem 0 0; }
 
 /* Footer */
+.program-band { border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, .02); font-size: .88rem; color: var(--muted); }
+.program-band-inner { display: flex; align-items: center; gap: .6rem; padding-block: .55rem; }
+.program-band p { margin: 0; }
+.program-band strong { color: var(--text); font-weight: 600; }
+.program-band a { margin-left: .35rem; color: var(--text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.program-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 0 3px rgba(45, 212, 191, .18); }
+.foot-program { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; width: 100%; padding-bottom: 1.25rem; margin-bottom: .25rem; border-bottom: 1px solid var(--border); }
+.foot-program-label { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+.partner-logo { display: inline-flex; align-items: center; padding: 6px; }
+.partner-logo img { display: block; height: 32px; width: auto; }
+/* El emblema UE va en su versión positiva, sobre blanco (fondo oscuro de la web). */
+/* El SVG oficial de EuroHPC ya trae su margen de respeto alrededor del símbolo:
+   se dimensiona para que el símbolo mida como los otros logos, sin recortarlo. */
+.partner-logo.eurohpc { padding: 0; margin: -16px -12px; }
+.partner-logo.eurohpc img { height: 64px; }
+.eu-emblem { background: #fff; border-radius: 4px; padding: 5px 8px; }
+.eu-emblem img { height: 24px; }
 .site-footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: .9rem; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .footer-inner p { margin: 0; }
