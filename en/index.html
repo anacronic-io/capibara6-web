@@ -93,6 +93,17 @@
         }
       },
       {
+        "@type": "VideoObject",
+        "@id": "https://capibara6.com/en/#demo",
+        "name": "Capibara6 in action",
+        "description": "Two requests running in parallel with live progress, the answer and the verifiable plan.",
+        "thumbnailUrl": "https://capibara6.com/tour/demo-poster.jpg",
+        "contentUrl": "https://capibara6.com/tour/demo.mp4",
+        "uploadDate": "2026-12-06",
+        "duration": "PT18S",
+        "inLanguage": "en"
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://capibara6.com/en/#faq",
         "inLanguage": "en",
@@ -148,7 +159,7 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="/styles.css?v=854136e1" />
+  <link rel="stylesheet" href="/styles.css?v=8183ce89" />
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -237,6 +248,14 @@
       <div class="container">
         <h2 data-i18n="tour.title">A look inside</h2>
         <p class="section-lead" data-i18n="tour.lead">A tour of the app: what you see when you sign in, how it shows what it did, where every tool lives and how it works on several things at once.</p>
+        <figure class="demo">
+          <video class="demo-video" autoplay muted loop playsinline preload="metadata" width="1280" height="800"
+                 poster="/tour/demo-poster.jpg" aria-label="Capibara6 in action: two requests running in parallel with their progress, the answer and the verifiable plan" data-i18n-aria="tour.demo.alt">
+            <source src="/tour/demo.webm" type="video/webm" />
+            <source src="/tour/demo.mp4" type="video/mp4" />
+          </video>
+          <figcaption data-i18n="tour.demo.caption">In 18 seconds: ask for a report and a summary at once, watch each one progress step by step, and open the plan to check what was done.</figcaption>
+        </figure>
         <article class="tour-item">
           <a class="tour-shot" href="/tour/inicio.jpg" target="_blank" rel="noopener" aria-label="Capibara6 start screen with suggested tasks">
             <img src="/tour/inicio.jpg" alt="Capibara6 start screen with suggested tasks" data-i18n-alt="tour.start.alt" width="2880" height="1800" loading="lazy" decoding="async" />
@@ -448,6 +467,12 @@
     </div>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Con movimiento reducido el vídeo no arranca solo: se puede reproducir con los controles.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    }
+  </script>
 </body>
 </html>

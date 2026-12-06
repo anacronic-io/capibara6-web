@@ -140,7 +140,9 @@ const en = {
     'foot.by': 'Capibara6 is a product by',
     'foot.legal': 'Legal notice',
     'foot.privacy': 'Privacy',
-    'nav.label': 'Main'
+    'nav.label': 'Main',
+    'tour.demo.alt': 'Capibara6 in action: two requests running in parallel with their progress, the answer and the verifiable plan',
+    'tour.demo.caption': 'In 18 seconds: ask for a report and a summary at once, watch each one progress step by step, and open the plan to check what was done.'
 };
 
 // Metadatos de cada idioma (head, Open Graph, JSON-LD).

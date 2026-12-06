@@ -199,6 +199,13 @@ details p { color: var(--muted); margin: .8rem 0 0; }
 .tour-points { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
 .tour-points li { position: relative; padding-left: 1.6rem; color: var(--text); }
 .tour-points li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+.demo { margin: 2.5rem 0 0; }
+.demo-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800;
+  border: 1px solid var(--border); border-radius: 14px; background: #111;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
+}
+.demo figcaption { margin-top: .9rem; text-align: center; color: var(--muted); font-size: .92rem; }
 .tour-note { margin-top: 3rem; text-align: center; color: var(--muted); font-size: .9rem; }
 
 /* Responsive */

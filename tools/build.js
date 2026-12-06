@@ -111,6 +111,11 @@ function head(lang, html) {
         applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Linux (on-premise)',
         description: m.appDescription, featureList: m.features, screenshot: shots,
         image: `${SITE}/icon-512.png`, publisher: { '@id': `${SITE}/#org` } },
+      { '@type': 'VideoObject', '@id': `${url}#demo`, name: lang === 'es' ? 'Capibara6 en acción' : 'Capibara6 in action',
+        description: lang === 'es' ? 'Dos peticiones en paralelo con su progreso en directo, la respuesta y el plan verificable.'
+          : 'Two requests running in parallel with live progress, the answer and the verifiable plan.',
+        thumbnailUrl: `${SITE}/tour/demo-poster.jpg`, contentUrl: `${SITE}/tour/demo.mp4`,
+        uploadDate: '2026-12-06', duration: 'PT18S', inLanguage: m.lang },
       { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: m.lang,
         mainEntity: faq(html).map((x) => ({ '@type': 'Question', name: x.q,
           acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
