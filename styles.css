@@ -249,4 +249,5 @@ details p { color: var(--muted); margin: .8rem 0 0; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
-.int-import { margin-top: 3rem; }
+.int-import { margin-top: 0; }
+#importar { padding-top: 0; }
