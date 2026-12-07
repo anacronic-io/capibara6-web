@@ -197,6 +197,7 @@ details p { color: var(--muted); margin: .8rem 0 0; }
 }
 .tour-shot:hover { transform: translateY(-3px); border-color: rgba(99, 102, 241, .45); }
 .tour-shot img { display: block; width: 100%; height: auto; }
+.tour-shot video { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 640; background: #111; }
 .tour-item.phone { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
 .tour-item.phone .tour-shot {
   justify-self: center;
@@ -248,3 +249,4 @@ details p { color: var(--muted); margin: .8rem 0 0; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+.int-import { margin-top: 3rem; }
