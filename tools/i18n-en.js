@@ -147,6 +147,7 @@ const en = {
     'foot.legal': 'Legal notice',
     'foot.privacy': 'Privacy',
     'nav.label': 'Main',
+    'nav.open': 'Open menu',
     'program.label': 'Acceleration programme',
     'program.band': 'Capibara6 has been selected for the <strong>BSC AI Factory Acceleration Programme</strong>, co-funded by the EuroHPC Joint Undertaking.',
     'program.more': 'About the programme',
