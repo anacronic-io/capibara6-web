@@ -169,7 +169,7 @@
       <a href="#top" class="brand">
         <img src="/brand/capibara6-logo-dark-bg-wink.svg" alt="Capibara6" width="134" height="28" />
       </a>
-      <nav class="nav" aria-label="Main" data-i18n-aria="nav.label">
+      <nav class="nav" id="site-nav" aria-label="Main" data-i18n-aria="nav.label">
         <a href="#como-funciona" data-i18n="nav.how">How it works</a>
         <a href="#recorrido" data-i18n="nav.tour">Product</a>
         <a href="#integraciones" data-i18n="nav.integrations">Integrations</a>
@@ -179,7 +179,8 @@
       </nav>
       <div class="header-actions">
         <a class="lang" id="lang-switch" href="/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
-        <a class="btn btn-primary btn-sm" href="#acceso" data-i18n="cta.demo">Request a demo</a>
+        <a class="btn btn-primary btn-sm" href="#demo-form" data-i18n="cta.demo">Request a demo</a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" data-i18n-aria="nav.open"><span aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
@@ -200,7 +201,7 @@
           <h1 data-i18n="hero.title">AI agents that do <span class="grad">real work</span> for your business</h1>
           <p class="lead" data-i18n="hero.lead">One chat that sends emails, books meetings, updates your CRM, issues invoices, replies on WhatsApp and builds reports. Every answer is based on what actually happened, never on what the model imagines.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#acceso" data-i18n="cta.demo">Request a demo</a>
+            <a class="btn btn-primary" href="#demo-form" data-i18n="cta.demo">Request a demo</a>
             <a class="btn btn-ghost" href="#como-funciona" data-i18n="cta.how">See how it works</a>
           </div>
         </div>
@@ -514,6 +515,22 @@
   </footer>
 
   <script>
+    // Menú en móvil y tablet (≤960 px): el botón despliega la navegación; se cierra al elegir una sección o con Escape.
+    (function () {
+      var header = document.querySelector('.site-header');
+      var toggle = header && header.querySelector('.menu-toggle');
+      if (!toggle) return;
+      var en = document.documentElement.lang === 'en';
+      var labels = en ? ['Open menu', 'Close menu'] : ['Abrir menú', 'Cerrar menú'];
+      function set(open) {
+        header.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', labels[open ? 1 : 0]);
+      }
+      toggle.addEventListener('click', function () { set(!header.classList.contains('menu-open')); });
+      header.querySelectorAll('.nav a, .header-actions .btn').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    })();
     // Formulario de demo: se envía con la API REST de EmailJS (la misma cuenta que anachroni.co).
     (function () {
       var form = document.getElementById('demo-form');
