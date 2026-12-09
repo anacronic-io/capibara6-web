@@ -144,6 +144,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .access p { color: var(--muted); max-width: 38rem; margin-inline: auto; }
 .access .small { margin-top: 1.2rem; font-size: .95rem; }
 .access .small a { color: var(--text); }
+.demo-form { max-width: 34rem; margin: 2rem auto 0; display: grid; gap: 1rem; text-align: left; }
+.demo-form .form-row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.demo-form label { display: grid; gap: .4rem; font-size: .9rem; color: var(--muted); }
+.demo-form input[type="text"], .demo-form input[type="email"], .demo-form textarea {
+  width: 100%; padding: .75rem .9rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: inherit; resize: vertical;
+}
+.demo-form input:focus-visible, .demo-form textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; border-color: transparent; }
+.demo-form .consent { display: flex; align-items: flex-start; gap: .6rem; font-size: .85rem; }
+.demo-form .consent input { margin-top: .2rem; accent-color: var(--indigo); }
+.demo-form .consent a { color: var(--text); }
+.demo-form button { justify-self: center; border: 0; cursor: pointer; font: inherit; }
+.demo-form button:disabled { opacity: .6; cursor: wait; }
+.demo-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { min-height: 1.4em; text-align: center; margin: 0; }
+.form-status.ok { color: var(--ok); }
+.form-status.err { color: #f87171; }
+@media (max-width: 560px) { .demo-form .form-row { grid-template-columns: 1fr; } }
 
 details { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
 summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
