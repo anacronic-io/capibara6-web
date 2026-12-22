@@ -62,8 +62,8 @@ const en = {
     'cta.demo': 'Request a demo',
     'cta.how': 'See how it works',
     'hero.badge': 'Access coming soon · Demos on request',
-    'hero.title': 'AI agents that do <span class="grad">real work</span> for your business',
-    'hero.lead': 'One chat that sends emails, books meetings, updates your CRM, issues invoices, replies on WhatsApp and builds reports. Every answer is based on what actually happened, never on what the model imagines.',
+    'hero.title': 'Coordinate your <span class="grad">AI agents</span> in one chat',
+    'hero.lead': 'Capibara6 is an AI orchestration platform by Anachroni. Connect models and agents to your business tools, request reports, update your CRM or prepare invoices and check each result.',
     'mock.aria': 'Example conversation with Capibara6',
     'mock.caption': 'Illustrative example',
     'mock.user': 'Invoice Acme for the two projects closed this month and let them know on WhatsApp.',
@@ -167,20 +167,20 @@ const en = {
 const meta = {
   es: {
     lang: 'es', locale: 'es_ES', path: '/',
-    title: 'Capibara6 — Agentes de IA que hacen trabajo real para tu empresa',
-    description: 'Agentes de IA para empresas: un chat que envía correos, actualiza tu CRM, factura con VeriFactu y responde por WhatsApp, con resultados verificables.',
+    title: 'Capibara6 — Orquestación de modelos y agentes de IA',
+    description: 'Orquesta modelos y agentes de IA en un chat. Conecta CRM, WhatsApp y facturación con VeriFactu. Revisa cada paso y explora cinco demostraciones.',
     ogDescription: 'Un solo chat conectado a las herramientas de tu empresa, con respuestas basadas en lo que de verdad ha pasado. SaaS, on-premise o híbrido.',
-    appDescription: 'Plataforma de agentes de IA para empresas: un chat conectado a Google Workspace, WhatsApp, CRM, ERP con VeriFactu y automatización de marketing, con respuestas basadas en resultados reales de cada herramienta.',
+    appDescription: 'Plataforma de orquestación de modelos y agentes de IA para empresas: un chat conectado a Google Workspace, WhatsApp, CRM, ERP con VeriFactu y automatización de marketing, con respuestas basadas en resultados reales de cada herramienta.',
     features: ['Planes verificables con los pasos y resultados de cada herramienta', 'Varias tareas a la vez con progreso en directo, prioridad y cancelación', 'Equipos de agentes y ejecución de código en sandbox', 'Integración con Google Workspace, WhatsApp, Twenty CRM, Odoo con VeriFactu, Mautic y n8n', 'GitHub: lectura de repositorios, cambios solo como PR en borrador y tests en un entorno aislado', 'Diseños con la marca del cliente (landings, paneles y prototipos) con Capibara6 Design', 'Espacio aislado por usuario y memoria auditable', 'Despliegue SaaS, on-premise o híbrido'],
     mail: 'mailto:info@anachroni.co?subject=Demo%20de%20Capibara6',
     switchLabel: 'Read this page in English', switchText: 'EN'
   },
   en: {
     lang: 'en', locale: 'en_US', path: '/en/',
-    title: 'Capibara6 — AI agents that do real work for your business',
-    description: 'AI agents for business: one chat that sends emails, updates your CRM, issues VeriFactu invoices and replies on WhatsApp, with verifiable results.',
+    title: 'Capibara6 — AI model and agent orchestration',
+    description: 'Orchestrate AI models and agents in one chat. Connect CRM, WhatsApp and invoicing, inspect each task and explore five demonstrations.',
     ogDescription: 'One chat connected to your business tools, with answers based on what actually happened. SaaS, on-premise or hybrid.',
-    appDescription: 'AI agent platform for businesses: one chat connected to Google Workspace, WhatsApp, CRM, ERP with VeriFactu and marketing automation, with answers based on each tool\'s real results.',
+    appDescription: 'AI orchestration platform for businesses: one chat connected to Google Workspace, WhatsApp, CRM, ERP with VeriFactu and marketing automation, with answers based on each tool\'s real results.',
     features: ['Verifiable plans with each tool\'s steps and results', 'Several tasks at once with live progress, priority and cancellation', 'Agent teams and sandboxed code execution', 'Integrations with Google Workspace, WhatsApp, Twenty CRM, Odoo with VeriFactu, Mautic and n8n', 'GitHub: read repositories, changes only as draft PRs and tests in a sandbox', 'Branded designs (landing pages, dashboards and prototypes) with Capibara6 Design', 'Isolated workspace per user and auditable memory', 'SaaS, on-premise or hybrid deployment'],
     mail: 'mailto:info@anachroni.co?subject=Capibara6%20demo%20request',
     switchLabel: 'Leer esta página en español', switchText: 'ES'
