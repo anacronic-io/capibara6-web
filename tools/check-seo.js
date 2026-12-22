@@ -10,6 +10,7 @@ assert.equal(new Set(pages).size,14);
 assert.equal(pages.length,14);
 assert(read('robots.txt').includes('Sitemap: '+site+'/sitemap.xml'));
 const videos = new Set();
+let videoPages = 0;
 for (const url of pages) {
   assert(url.startsWith(site+'/'));
   const html = read(new URL(url).pathname+'index.html');
@@ -24,6 +25,13 @@ for (const url of pages) {
   }
   for(const [,href] of html.matchAll(/href="(\/[^"]*?\/)"/g)) assert(pages.includes(site+href),href);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const video = schema['@graph']?.find(item => item['@type'] === 'VideoObject') ?? schema.mainEntity;
+  if (html.includes('<video')) {
+    assert.equal(video?.['@type'], 'VideoObject', url);
+    assert.match(video.uploadDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/, url);
+    assert(Number.isFinite(Date.parse(video.uploadDate)), url);
+    videoPages++;
+  }
   if (html.includes('/tour/demo-') && !schema['@graph']) {
     const v = schema.mainEntity;
     assert.equal(v['@type'],'VideoObject');
@@ -36,5 +44,6 @@ for (const url of pages) {
     videos.add(v.contentUrl);
   }
 }
+assert.equal(videoPages,12);
 assert.equal(videos.size,5);
-console.log('SEO OK: 14 pages, 5 videos');
+console.log('SEO OK: 14 pages, 5 guide videos, 12 video pages');

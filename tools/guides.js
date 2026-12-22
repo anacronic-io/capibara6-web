@@ -79,7 +79,7 @@ module.exports = function generate({SITE, write, read, esc}) {
         description:answer,about:{'@id':SITE+'/#app',name:'Capibara6','@type':'SoftwareApplication'},
         publisher:{'@type':'Organization',name:'Anachroni',url:'https://anachroni.co/'}};
       if (id) graph.mainEntity = {'@type':'VideoObject',name:title+' | Capibara6',description:story+' '+note,
-        thumbnailUrl:image,contentUrl:SITE+media+'.mp4',duration:'PT30S',uploadDate:'2026-12-22',inLanguage:'es'};
+        thumbnailUrl:image,contentUrl:SITE+media+'.mp4',duration:'PT30S',uploadDate:'2026-12-22T00:40:29Z',inLanguage:'es'};
       const video = id ? '<video aria-label="'+esc(title)+'" controls playsinline preload="none" poster="'+media+'.jpg" src="'+media+'.mp4"></video>' : '';
       const cta = es?'Solicitar demo':'Request a demo';
       write(path.slice(1)+'index.html', `<!doctype html>
