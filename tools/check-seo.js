@@ -1,0 +1,40 @@
+'use strict';
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const site = 'https://capibara6.com';
+const read = file => fs.readFileSync(path.join(root,file),'utf8');
+const pages = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+assert.equal(new Set(pages).size,14);
+assert.equal(pages.length,14);
+assert(read('robots.txt').includes('Sitemap: '+site+'/sitemap.xml'));
+const videos = new Set();
+for (const url of pages) {
+  assert(url.startsWith(site+'/'));
+  const html = read(new URL(url).pathname+'index.html');
+  assert(html.includes('rel="canonical" href="'+url+'"'),url);
+  assert(!/noindex/i.test(html));
+  assert.equal((html.match(/<h1[> ]/g)||[]).length,1);
+  assert(read('llms.txt').includes('('+url+')'));
+  for (const lang of ['es','en','x-default']) {
+    const target = html.match(new RegExp('hreflang="'+lang+'" href="([^"]+)"'))[1];
+    assert(pages.includes(target));
+    assert(read(new URL(target).pathname+'index.html').includes('href="'+url+'"'));
+  }
+  for(const [,href] of html.matchAll(/href="(\/[^"]*?\/)"/g)) assert(pages.includes(site+href),href);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  if (html.includes('/tour/demo-') && !schema['@graph']) {
+    const v = schema.mainEntity;
+    assert.equal(v['@type'],'VideoObject');
+    assert.equal(v.duration,'PT30S');
+    for (const asset of [v.contentUrl,v.thumbnailUrl]) {
+      const file = new URL(asset).pathname;
+      assert(html.includes('="'+file+'"'));
+      assert(fs.statSync(path.join(root,file)).size>10000);
+    }
+    videos.add(v.contentUrl);
+  }
+}
+assert.equal(videos.size,5);
+console.log('SEO OK: 14 pages, 5 videos');

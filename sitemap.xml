@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://capibara6.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/" />
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://capibara6.com/en/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/" />
@@ -29,5 +29,77 @@
     <image:image><image:loc>https://capibara6.com/tour/tareas.jpg</image:loc></image:image>
     <image:image><image:loc>https://capibara6.com/tour/pregunta.jpg</image:loc></image:image>
     <image:image><image:loc>https://capibara6.com/tour/movil-tareas.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://capibara6.com/agentes-ia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/agentes-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/agentes-ia/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/importar-historial/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/importar-historial/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/import-history/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/importar-historial/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/memoria-ia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/memoria-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-memory/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/memoria-ia/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/epistemic/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/epistemic/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/epistemic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/epistemic/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/automatizacion-ia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/automatizacion-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/automatizacion-ia/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/orquestacion-ia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/orquestacion-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-orchestration/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/orquestacion-ia/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/en/ai-agents/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/agentes-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/agentes-ia/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/en/import-history/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/importar-historial/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/import-history/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/importar-historial/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/en/ai-memory/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/memoria-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-memory/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/memoria-ia/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/en/epistemic/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/epistemic/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/epistemic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/epistemic/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/en/ai-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/automatizacion-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/automatizacion-ia/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/en/ai-orchestration/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/orquestacion-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-orchestration/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/orquestacion-ia/" />
   </url>
 </urlset>

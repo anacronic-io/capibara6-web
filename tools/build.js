@@ -155,11 +155,14 @@ const withHead = (lang, html) =>
   html.replace(/<!-- seo:start[\s\S]*?<!-- seo:end -->/, head(lang, html));
 
 // ── Páginas ────────────────────────────────────────────────────────────────
-const es = read('index.html');
+const {menus,maps} = require('./guides.js')({SITE, read, write, esc});
+const menuBlock = /<!-- guides:start -->[\s\S]*?<!-- guides:end -->/;
+const menu = i => '<!-- guides:start -->'+menus[i]+'<!-- guides:end -->';
+const es = read('index.html').replace(menuBlock,menu(1));
 if (!es.includes('<!-- seo:start')) throw new Error('index.html sin bloque seo');
 write('index.html', withHead('es', es));
 
-let enHtml = translate(es)
+let enHtml = translate(es).replace(menuBlock,menu(2))
   .replace('<html lang="es">', '<html lang="en">')
   .replace(/<a class="lang" id="lang-switch"[^>]*>[^<]*<\/a>/,
     `<a class="lang" id="lang-switch" href="${meta.es.path}" hreflang="es" lang="es" aria-label="${esc(meta.en.switchLabel)}">${meta.en.switchText}</a>`)
@@ -176,7 +179,7 @@ if (bad.length) throw new Error(`texto en español en /en/: ${[...new Set(bad)].
 write('en/index.html', enHtml);
 
 // ── Sitemap ────────────────────────────────────────────────────────────────
-const lastmod = new Date().toISOString().slice(0, 10);
+const lastmod = '2026-12-22';
 const images = [...es.matchAll(/<img src="(\/tour\/[^"]+)"[^>]*alt="([^"]*)"/g)];
 const alt = (lang) => ['es', 'en'].map((l) =>
   `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${meta[l].path}" />`).join('\n')
@@ -192,6 +195,7 @@ ${['es', 'en'].map((l) => `  <url>
 ${alt(l)}
 ${imgs}
   </url>`).join('\n')}
+${maps.join('\n')}
 </urlset>
 `;
 write('sitemap.xml', sitemap);
