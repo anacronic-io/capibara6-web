@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Si falla el último paso, ¿qué repite tu IA? | Capibara6</title>
+<meta name="description" content="Medimos qué pasos repite Capibara6 al fallar la escritura de un informe y proponemos cómo comprobarlo en LangGraph, Dify, CrewAI y Open WebUI.">
+<link rel="canonical" href="https://capibara6.com/recuperacion-tareas-ia/">
+<link rel="alternate" hreflang="es" href="https://capibara6.com/recuperacion-tareas-ia/" />
+<link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-workflow-recovery/" />
+<link rel="alternate" hreflang="x-default" href="https://capibara6.com/recuperacion-tareas-ia/" />
+<meta property="og:title" content="Si falla el último paso, ¿qué repite tu IA? | Capibara6">
+<meta property="og:description" content="Medimos qué pasos repite Capibara6 al fallar la escritura de un informe y proponemos cómo comprobarlo en LangGraph, Dify, CrewAI y Open WebUI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://capibara6.com/recuperacion-tareas-ia/">
+<meta property="og:image" content="https://capibara6.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-512.png"><link rel="stylesheet" href="/styles.css?v=15e727b8"><link rel="stylesheet" href="/guides.css"><link rel="stylesheet" href="/recovery.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "url": "https://capibara6.com/recuperacion-tareas-ia/",
+  "name": "Si falla el último paso, ¿qué repite tu IA?",
+  "inLanguage": "es",
+  "description": "Medimos qué pasos repite Capibara6 al fallar la escritura de un informe y proponemos cómo comprobarlo en LangGraph, Dify, CrewAI y Open WebUI.",
+  "about": {
+    "@id": "https://capibara6.com/#app",
+    "name": "Capibara6",
+    "@type": "SoftwareApplication"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Anachroni",
+    "url": "https://anachroni.co/"
+  },
+  "headline": "Si falla el último paso, ¿qué repite tu IA?",
+  "image": "https://capibara6.com/og-image.png",
+  "datePublished": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "Anachroni",
+    "url": "https://anachroni.co/"
+  }
+}</script>
+</head><body><main class="guide">
+<header><a href="/"><img width="38" height="38" src="/icon-512.png" alt=""> Capibara6</a>
+<a href="/en/ai-workflow-recovery/" hreflang="en" lang="en">English</a></header>
+<article><p class="label">ANACHRONI / 22 · 12 · 2026</p>
+<h1>Si falla el último paso, ¿qué repite tu IA?</h1>
+
+<p>Imagina que revisas el saldo de una campaña y falla el último paso al guardar el informe. Entra una venta antes de que pulses «reintentar». Si el sistema vuelve a consultar los datos, el documento puede acabar con una cifra distinta de la que aprobaste.</p>
+<h2>Cuatro pasos y cinco llamadas</h2>
+<p>En Anachroni probamos el motor de Capibara6 con dos archivos CSV sintéticos. Dos tareas en paralelo leyeron las ventas (1.200, 1.800 y 1.500 €) y los gastos (300, 500 y 700 €). Tras calcular el saldo, forzamos un fallo justo antes de escribir el archivo. Pasado el plazo de reintento, ejecutamos un ciclo de recuperación.</p>
+<table><caption>Llamadas por operación</caption>
+<thead><tr><th scope="col">Paso</th><th scope="col">Inicio</th><th scope="col">Reintento</th><th scope="col">Resultado</th></tr></thead>
+<tbody><tr><th scope="row">Leer ventas</th><td>1</td><td>0</td><td>4.500 €</td></tr><tr><th scope="row">Leer gastos</th><td>1</td><td>0</td><td>1.500 €</td></tr><tr><th scope="row">Calcular saldo</th><td>1</td><td>0</td><td>3.000 €</td></tr><tr><th scope="row">Guardar informe</th><td>1</td><td>1</td><td>1 archivo</td></tr></tbody></table>
+<p>Solo se repitió la escritura. Comprobamos los contadores de las cuatro operaciones y leímos el archivo final para verificar que contenía el saldo original de 3.000 €.</p>
+<p class="note">El plan estaba predefinido y el estado se mantuvo en memoria dentro del mismo proceso. La prueba no utilizó un modelo de lenguaje ni servicios remotos. La recuperación tras reiniciar el proceso queda pendiente.</p>
+<p><a href="/automatizacion-ia/">Ver la demostración de recuperación en 30 segundos</a></p>
+<h2>Cómo plantear la prueba en otros sistemas</h2>
+<p>Solo ejecutamos el caso en Capibara6. Estas propuestas se basan en la documentación oficial de cada proyecto. Para comparar los resultados, conserva los mismos datos y provoca el fallo en el mismo punto.</p>
+<h3><a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph</a></h3><p>Configura un checkpointer y conserva el identificador del hilo. Al reanudarlo, registra qué nodos vuelven a llamar a las herramientas.</p>
+<h3><a href="https://docs.dify.ai/en/cloud/use-dify/build/predefined-error-handling-logic">Dify</a></h3><p>Configura la ruta de error del nodo de escritura. Cuenta por separado los reintentos del nodo y las ejecuciones completas del flujo.</p>
+<h3><a href="https://docs.crewai.com/v1.15.54/en/concepts/flows">CrewAI Flows</a></h3><p>Guarda el estado con <code>@persist</code>. Comprueba qué método se ejecuta al recuperar el saldo y si se repiten las lecturas.</p>
+<h3><a href="https://docs.openwebui.com/features/extensibility/plugin/">Open WebUI</a></h3><p>Registra las llamadas a las funciones de las herramientas y al servicio conectado. Al reintentar desde el chat, comprueba qué componente conserva el saldo.</p>
+<h2>¿Y si el servidor ya guardó el informe?</h2>
+<p>Si se pierde la confirmación después de guardar, incluso un reintento limitado al último paso podría duplicar el informe. Contar llamadas ya no basta. Hay que comprobar qué se guardó en el destino.</p>
+<p>La siguiente prueba consistirá en asignar una clave estable a cada campaña y versión, cortar la conexión tras guardar y repetir la petición con la misma clave. Para darla por superada deberá existir un único informe con el saldo aprobado y una referencia a la operación original.</p>
+<a class="btn btn-primary" href="/#acceso">Solicitar demo</a></article>
+<nav><h2>Explora Capibara6</h2><div class="guide-links"><a href="/orquestacion-ia/">Orquestación de modelos de IA</a>
+<a href="/automatizacion-ia/">Automatización y recuperación de tareas</a>
+<a href="/epistemic/">Epistemic y la evaluación de fuentes</a>
+<a href="/memoria-ia/">Memoria de IA bajo tu control</a>
+<a href="/importar-historial/">Importar el historial de ChatGPT</a>
+<a href="/agentes-ia/">Agentes de IA en paralelo</a></div></nav>
+</main></body></html>

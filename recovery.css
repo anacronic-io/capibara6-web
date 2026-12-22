@@ -1,0 +1,9 @@
+.guide article p{line-height:1.65;margin:1em 0}
+.guide article a:not(.btn){color:#5eead4;text-decoration:underline;text-underline-offset:.2em}
+.guide h3{margin-top:1.6em}
+.guide table{border-collapse:collapse;width:100%;margin:2em 0;font-variant-numeric:tabular-nums}
+.guide caption{text-align:left;font-weight:bold;margin-bottom:.75em}
+.guide th,.guide td{text-align:right;padding:1em .45em;border-bottom:1px solid #44445b}
+.guide th:first-child{text-align:left}
+.guide tbody tr:last-child{background:#113237;color:#99f6e4}
+@media(max-width:540px){.guide table{font-size:.82rem}.guide th,.guide td{padding:.75em .2em}.guide td{white-space:nowrap}.guide h1{overflow-wrap:anywhere}}

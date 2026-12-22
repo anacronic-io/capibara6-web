@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the last step fails, what does your AI retry? | Capibara6</title>
+<meta name="description" content="See which steps Capibara6 repeated after a report failed to save and how to test the same scenario in LangGraph, Dify, CrewAI and Open WebUI.">
+<link rel="canonical" href="https://capibara6.com/en/ai-workflow-recovery/">
+<link rel="alternate" hreflang="es" href="https://capibara6.com/recuperacion-tareas-ia/" />
+<link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-workflow-recovery/" />
+<link rel="alternate" hreflang="x-default" href="https://capibara6.com/recuperacion-tareas-ia/" />
+<meta property="og:title" content="When the last step fails, what does your AI retry? | Capibara6">
+<meta property="og:description" content="See which steps Capibara6 repeated after a report failed to save and how to test the same scenario in LangGraph, Dify, CrewAI and Open WebUI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://capibara6.com/en/ai-workflow-recovery/">
+<meta property="og:image" content="https://capibara6.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-512.png"><link rel="stylesheet" href="/styles.css?v=15e727b8"><link rel="stylesheet" href="/guides.css"><link rel="stylesheet" href="/recovery.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "url": "https://capibara6.com/en/ai-workflow-recovery/",
+  "name": "When the last step fails, what does your AI retry?",
+  "inLanguage": "en",
+  "description": "See which steps Capibara6 repeated after a report failed to save and how to test the same scenario in LangGraph, Dify, CrewAI and Open WebUI.",
+  "about": {
+    "@id": "https://capibara6.com/#app",
+    "name": "Capibara6",
+    "@type": "SoftwareApplication"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Anachroni",
+    "url": "https://anachroni.co/"
+  },
+  "headline": "When the last step fails, what does your AI retry?",
+  "image": "https://capibara6.com/og-image.png",
+  "datePublished": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "Anachroni",
+    "url": "https://anachroni.co/"
+  }
+}</script>
+</head><body><main class="guide">
+<header><a href="/en/"><img width="38" height="38" src="/icon-512.png" alt=""> Capibara6</a>
+<a href="/recuperacion-tareas-ia/" hreflang="es" lang="es">Español</a></header>
+<article><p class="label">ANACHRONI / 22 · 12 · 2026</p>
+<h1>When the last step fails, what does your AI retry?</h1>
+
+<p>Imagine approving a campaign balance just as the report fails to save. Another sale comes in before you hit retry. If the workflow reads the data again, the saved report could differ from the one you approved.</p>
+<h2>Four steps and five calls</h2>
+<p>At Anachroni we tested Capibara6 with two synthetic CSV files. Two parallel tasks read sales (€1,200, €1,800 and €1,500) and expenses (€300, €500 and €700). After calculating the balance, we forced a failure just before the file write. Once the retry delay elapsed, we ran one recovery cycle.</p>
+<table><caption>Calls per operation</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Initial</th><th scope="col">Retry</th><th scope="col">Result</th></tr></thead>
+<tbody><tr><th scope="row">Read sales</th><td>1</td><td>0</td><td>€4,500</td></tr><tr><th scope="row">Read expenses</th><td>1</td><td>0</td><td>€1,500</td></tr><tr><th scope="row">Calculate balance</th><td>1</td><td>0</td><td>€3,000</td></tr><tr><th scope="row">Save report</th><td>1</td><td>1</td><td>1 file</td></tr></tbody></table>
+<p>Only the write ran again. We checked all four call counters and read the final file to verify that it contained the original €3,000 balance.</p>
+<p class="note">We used a predefined plan with in-memory state in a single process, without a language model or remote services. Recovery after a process restart remains untested.</p>
+<p><a href="/en/ai-automation/">Watch the 30-second recovery demo in Spanish</a></p>
+<h2>How to run the same check in other systems</h2>
+<p>We ran the case only in Capibara6. These test suggestions draw on each project’s documentation. For comparable results, use identical inputs and inject the fault at the same point.</p>
+<h3><a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph</a></h3><p>Configure a checkpointer and keep the thread ID. Resume the thread and record which nodes invoke tools again.</p>
+<h3><a href="https://docs.dify.ai/en/cloud/use-dify/build/predefined-error-handling-logic">Dify</a></h3><p>Configure error handling on the write node. Count node retries separately from fresh workflow runs.</p>
+<h3><a href="https://docs.crewai.com/v1.15.54/en/concepts/flows">CrewAI Flows</a></h3><p>Save flow state with <code>@persist</code>. Check which method runs when the balance is restored and whether it reads the inputs again.</p>
+<h3><a href="https://docs.openwebui.com/features/extensibility/plugin/">Open WebUI</a></h3><p>Log tool function calls and requests to the connected service. When retrying from chat, check which component retains the balance.</p>
+<h2>What if the server already saved the report?</h2>
+<p>If the acknowledgement is lost after the write, retrying just the last step could still create a duplicate. Call counts alone cannot tell you what the destination stored.</p>
+<p>Our next test will assign a stable key to each campaign and version, drop the connection after the write and retry with the same key. To pass, the destination must contain exactly one report with the approved balance and a reference to the original operation.</p>
+<a class="btn btn-primary" href="/en/#acceso">Request a demo</a></article>
+<nav><h2>Explore Capibara6</h2><div class="guide-links"><a href="/en/ai-orchestration/">AI model orchestration</a>
+<a href="/en/ai-automation/">Automation and task recovery</a>
+<a href="/en/epistemic/">How Epistemic evaluates evidence</a>
+<a href="/en/ai-memory/">Control your AI memory</a>
+<a href="/en/import-history/">Import ChatGPT history</a>
+<a href="/en/ai-agents/">AI agents working in parallel</a></div></nav>
+</main></body></html>

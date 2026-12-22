@@ -58,6 +58,11 @@ const examples = [
 ];
 
 module.exports = function generate({SITE, write, read, esc}) {
+  const article = [null,
+    ['recuperacion-tareas-ia','Si falla el último paso, ¿qué repite tu IA?', '',
+     'Medimos qué pasos repite Capibara6 al fallar la escritura de un informe y proponemos cómo comprobarlo en LangGraph, Dify, CrewAI y Open WebUI.'],
+    ['ai-workflow-recovery','When the last step fails, what does your AI retry?', '',
+     'See which steps Capibara6 repeated after a report failed to save and how to test the same scenario in LangGraph, Dify, CrewAI and Open WebUI.']];
   const route = (row, i) => (i === 1 ? '/' : '/en/') + row[i][0] + '/';
   const maps = [], refs = [], menus = [];
   for (const i of [1,2]) {
@@ -66,7 +71,10 @@ module.exports = function generate({SITE, write, read, esc}) {
     const links = (current) => [...examples].reverse().filter(row => row !== current).map(row =>
       '<a href="'+route(row,i)+'">'+esc(row[i][1])+'</a>').join('\n');
     menus[i] = '<h2>'+(es?'Cómo gestiona Capibara6 varias IA':'How Capibara6 manages multiple AI models')+'</h2><div class="guide-links">'+links()+'</div>';
-    for (const row of examples) {
+    for (const row of [...examples,article]) {
+      const isArticle = row === article;
+      const related = row[0] === 0 || row[0] === 5
+        ? '<a href="'+route(article,i)+'">'+esc(article[i][1])+'</a>\n' : '';
       const [id] = row, [,title,question,answer,story,note] = row[i];
       const path = route(row,i), url = SITE+path, alt = route(row,3-i);
       const locales = {es:SITE+route(row,1),en:SITE+route(row,2),'x-default':SITE+route(row,1)};
@@ -78,6 +86,9 @@ module.exports = function generate({SITE, write, read, esc}) {
       const graph = {'@context':'https://schema.org','@type':'WebPage',url,name:title,inLanguage:lang,
         description:answer,about:{'@id':SITE+'/#app',name:'Capibara6','@type':'SoftwareApplication'},
         publisher:{'@type':'Organization',name:'Anachroni',url:'https://anachroni.co/'}};
+      if (isArticle) Object.assign(graph, {
+        '@type':'TechArticle',headline:title,image,datePublished:'2026-12-22',author:graph.publisher
+      });
       if (id) graph.mainEntity = {'@type':'VideoObject',name:title+' | Capibara6',description:story+' '+note,
         thumbnailUrl:image,contentUrl:SITE+media+'.mp4',duration:'PT30S',uploadDate:'2026-12-22T00:40:29Z',inLanguage:'es'};
       const video = id ? '<video aria-label="'+esc(title)+'" controls playsinline preload="none" poster="'+media+'.jpg" src="'+media+'.mp4"></video>' : '';
@@ -91,21 +102,21 @@ module.exports = function generate({SITE, write, read, esc}) {
 ${head.join('\n')}
 <meta property="og:title" content="${esc(title)} | Capibara6">
 <meta property="og:description" content="${esc(answer)}">
-<meta property="og:type" content="website"><meta property="og:url" content="${url}">
+<meta property="og:type" content="${isArticle?'article':'website'}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon-512.png"><link rel="stylesheet" href="/styles.css?v=15e727b8"><link rel="stylesheet" href="/guides.css">
+<link rel="icon" href="/icon-512.png"><link rel="stylesheet" href="/styles.css?v=15e727b8"><link rel="stylesheet" href="/guides.css">${isArticle?'<link rel="stylesheet" href="/recovery.css">':''}
 <script type="application/ld+json">${JSON.stringify(graph,null,2)}</script>
 </head><body><main class="guide">
 <header><a href="${home}"><img width="38" height="38" src="/icon-512.png" alt=""> Capibara6</a>
 <a href="${alt}" hreflang="${other}" lang="${other}">${es?'English':'Español'}</a></header>
-<article><p class="label">ANACHRONI / ${id?'DEMO 0'+id+' · 30 s · ES':(es?'PLATAFORMA':'PLATFORM')}</p>
+<article><p class="label">ANACHRONI / ${isArticle?'22 · 12 · 2026':id?'DEMO 0'+id+' · 30 s · ES':(es?'PLATAFORMA':'PLATFORM')}</p>
 <h1>${esc(title)}</h1>
-${video}
+${isArticle ? require('./recovery.js')(es) : `${video}
 <h2>${esc(question)}</h2><p>${esc(answer)}</p>
 <h2>${es?'Ejemplo paso a paso':'Step by step'}</h2><p>${esc(story)}</p>
-<p class="note">${esc(note)}</p>
+<p class="note">${esc(note)}</p>`}
 <a class="btn btn-primary" href="${home}#acceso">${cta}</a></article>
-<nav><h2>${es?'Explora Capibara6':'Explore Capibara6'}</h2><div class="guide-links">${links(row)}</div></nav>
+<nav><h2>${es?'Explora Capibara6':'Explore Capibara6'}</h2><div class="guide-links">${related}${links(row)}</div></nav>
 </main></body></html>\n`);
     }
   }

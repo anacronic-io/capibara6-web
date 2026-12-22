@@ -6,8 +6,8 @@ const root = path.join(__dirname, '..');
 const site = 'https://capibara6.com';
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const pages = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-assert.equal(new Set(pages).size,14);
-assert.equal(pages.length,14);
+assert.equal(new Set(pages).size,16);
+assert.equal(pages.length,16);
 assert(read('robots.txt').includes('Sitemap: '+site+'/sitemap.xml'));
 const videos = new Set();
 let videoPages = 0;
@@ -25,6 +25,11 @@ for (const url of pages) {
   }
   for(const [,href] of html.matchAll(/href="(\/[^"]*?\/)"/g)) assert(pages.includes(site+href),href);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  if (schema['@type'] === 'TechArticle') {
+    assert.equal(schema.url,url);
+    assert(html.includes('<table>'));
+    assert(read(schema.inLanguage === 'es' ? 'orquestacion-ia/index.html' : 'en/ai-orchestration/index.html').includes('href="'+new URL(url).pathname+'"'));
+  }
   const video = schema['@graph']?.find(item => item['@type'] === 'VideoObject') ?? schema.mainEntity;
   if (html.includes('<video')) {
     assert.equal(video?.['@type'], 'VideoObject', url);
@@ -46,4 +51,4 @@ for (const url of pages) {
 }
 assert.equal(videoPages,12);
 assert.equal(videos.size,5);
-console.log('SEO OK: 14 pages, 5 guide videos, 12 video pages');
+console.log('SEO OK: 16 pages, 5 guide videos, 12 video pages');

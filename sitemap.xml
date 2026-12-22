@@ -67,6 +67,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/orquestacion-ia/" />
   </url>
   <url>
+    <loc>https://capibara6.com/recuperacion-tareas-ia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/recuperacion-tareas-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-workflow-recovery/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/recuperacion-tareas-ia/" />
+  </url>
+  <url>
     <loc>https://capibara6.com/en/ai-agents/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/agentes-ia/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-agents/" />
@@ -101,5 +107,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/orquestacion-ia/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-orchestration/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/orquestacion-ia/" />
+  </url>
+  <url>
+    <loc>https://capibara6.com/en/ai-workflow-recovery/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/recuperacion-tareas-ia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/ai-workflow-recovery/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/recuperacion-tareas-ia/" />
   </url>
 </urlset>
