@@ -69,7 +69,7 @@ function translate(html) {
   for (const k of keys) html = replaceInner(html, k, en[k]).html;
 
   // alt de imágenes (y aria-label del enlace que las envuelve) + aria-label.
-  html = html.replace(/<a\b[^>]*>\s*<img\b[^>]*data-i18n-alt="([^"]+)"[^>]*>/g, (block, k) => {
+  html = html.replace(/<a\b[^>]*>\s*(?:<picture>\s*(?:<source\b[^>]*>\s*)*)?<img\b[^>]*data-i18n-alt="([^"]+)"[^>]*>/g, (block, k) => {
     if (en[k] === undefined) throw new Error(`falta alt: ${k}`);
     return block
       .replace(/<a\b[^>]*>/, (a) => (/aria-label=/.test(a) ? setAttr(a, 'aria-label', en[k]) : a))
@@ -179,7 +179,7 @@ if (bad.length) throw new Error(`texto en español en /en/: ${[...new Set(bad)].
 write('en/index.html', enHtml);
 
 // ── Sitemap ────────────────────────────────────────────────────────────────
-const lastmod = '2026-12-22';
+const lastmod = '2026-12-25';
 const images = [...es.matchAll(/<img src="(\/tour\/[^"]+)"[^>]*alt="([^"]*)"/g)];
 const alt = (lang) => ['es', 'en'].map((l) =>
   `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${meta[l].path}" />`).join('\n')

@@ -162,7 +162,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="/guides.css" />
-  <link rel="stylesheet" href="/styles.css?v=15e727b8" />
+  <link rel="stylesheet" href="/styles.css?v=4d347daa" />
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -225,7 +225,7 @@
       </div>
 
       <div class="container stats">
-        <div><strong>112</strong><span data-i18n="stats.tools">tools</span></div>
+        <div><strong>118</strong><span data-i18n="stats.tools">tools</span></div>
         <div><strong>30+</strong><span data-i18n="stats.integrations">integrations</span></div>
         <div><strong>1</strong><span data-i18n="stats.workspace">isolated workspace per user</span></div>
         <div><strong>3</strong><span data-i18n="stats.deploy">deployment modes</span></div>
@@ -267,8 +267,10 @@
         <h2 data-i18n="tour.title">A look inside</h2>
         <p class="section-lead" data-i18n="tour.lead">A tour of the app: what you see when you sign in, how it shows what it did, where every tool lives and how it works on several things at once.</p>
         <figure class="demo">
-          <video class="demo-video" autoplay muted loop playsinline preload="metadata" width="1280" height="800"
+          <video class="demo-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1200"
                  poster="/tour/demo-poster.jpg" aria-label="Capibara6 in action: two requests running in parallel with their progress, the answer and the verifiable plan" data-i18n-aria="tour.demo.alt">
+            <source media="(max-width: 720px)" src="/tour/demo-movil.webm" type="video/webm" />
+            <source media="(max-width: 720px)" src="/tour/demo-movil.mp4" type="video/mp4" />
             <source src="/tour/demo.webm" type="video/webm" />
             <source src="/tour/demo.mp4" type="video/mp4" />
           </video>
@@ -276,7 +278,10 @@
         </figure>
         <article class="tour-item">
           <a class="tour-shot" href="/tour/inicio.jpg" target="_blank" rel="noopener" aria-label="Capibara6 start screen with suggested tasks">
-            <img src="/tour/inicio.jpg" alt="Capibara6 start screen with suggested tasks" data-i18n-alt="tour.start.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            <picture>
+              <source media="(max-width: 720px)" srcset="/tour/inicio-movil.jpg" width="1170" height="1800" />
+              <img src="/tour/inicio.jpg" alt="Capibara6 start screen with suggested tasks" data-i18n-alt="tour.start.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="tour-text">
             <span class="tour-step">01</span>
@@ -291,7 +296,10 @@
         </article>
         <article class="tour-item reverse">
           <a class="tour-shot" href="/tour/respuesta-plan.jpg" target="_blank" rel="noopener" aria-label="Capibara6 reply with its verifiable plan expanded">
-            <img src="/tour/respuesta-plan.jpg" alt="Capibara6 reply with its verifiable plan expanded" data-i18n-alt="tour.plan.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            <picture>
+              <source media="(max-width: 720px)" srcset="/tour/respuesta-plan-movil.jpg" width="1170" height="1800" />
+              <img src="/tour/respuesta-plan.jpg" alt="Capibara6 reply with its verifiable plan expanded" data-i18n-alt="tour.plan.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="tour-text">
             <span class="tour-step">02</span>
@@ -306,7 +314,10 @@
         </article>
         <article class="tour-item">
           <a class="tour-shot" href="/tour/herramientas.jpg" target="_blank" rel="noopener" aria-label="Capibara6 Tools menu">
-            <img src="/tour/herramientas.jpg" alt="Capibara6 Tools menu" data-i18n-alt="tour.tools.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            <picture>
+              <source media="(max-width: 720px)" srcset="/tour/herramientas-movil.jpg" width="1170" height="1800" />
+              <img src="/tour/herramientas.jpg" alt="Capibara6 Tools menu" data-i18n-alt="tour.tools.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="tour-text">
             <span class="tour-step">03</span>
@@ -320,7 +331,10 @@
         </article>
         <article class="tour-item reverse">
           <a class="tour-shot" href="/tour/integraciones.jpg" target="_blank" rel="noopener" aria-label="Capibara6 integrations panel">
-            <img src="/tour/integraciones.jpg" alt="Capibara6 integrations panel" data-i18n-alt="tour.integrations.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            <picture>
+              <source media="(max-width: 720px)" srcset="/tour/integraciones-movil.jpg" width="1170" height="1800" />
+              <img src="/tour/integraciones.jpg" alt="Capibara6 integrations panel" data-i18n-alt="tour.integrations.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="tour-text">
             <span class="tour-step">04</span>
@@ -334,7 +348,10 @@
         </article>
         <article class="tour-item">
           <a class="tour-shot" href="/tour/tareas.jpg" target="_blank" rel="noopener" aria-label="Several requests running at once, with their progress and the Tasks panel">
-            <img src="/tour/tareas.jpg" alt="Several requests running at once, with their progress and the Tasks panel" data-i18n-alt="tour.jobs.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            <picture>
+              <source media="(max-width: 720px)" srcset="/tour/tareas-movil.jpg" width="1170" height="1800" />
+              <img src="/tour/tareas.jpg" alt="Several requests running at once, with their progress and the Tasks panel" data-i18n-alt="tour.jobs.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="tour-text">
             <span class="tour-step">05</span>
@@ -350,7 +367,10 @@
         </article>
         <article class="tour-item reverse">
           <a class="tour-shot" href="/tour/pregunta.jpg" target="_blank" rel="noopener" aria-label="Capibara6 asks whether to wait for a running task or go ahead now">
-            <img src="/tour/pregunta.jpg" alt="Capibara6 asks whether to wait for a running task or go ahead now" data-i18n-alt="tour.ask.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            <picture>
+              <source media="(max-width: 720px)" srcset="/tour/pregunta-movil.jpg" width="1170" height="1800" />
+              <img src="/tour/pregunta.jpg" alt="Capibara6 asks whether to wait for a running task or go ahead now" data-i18n-alt="tour.ask.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+            </picture>
           </a>
           <div class="tour-text">
             <span class="tour-step">06</span>
@@ -411,8 +431,10 @@
       <div class="container">
         <article class="tour-item int-import">
           <div class="tour-shot">
-            <video autoplay muted loop playsinline preload="metadata" width="1024" height="640"
+            <video autoplay muted loop playsinline preload="metadata" width="1920" height="1200"
                    poster="/tour/importar-historial-poster.jpg" aria-label="Importing ChatGPT history from Integrations: preview, detected preferences and import" data-i18n-aria="tour.import.alt">
+              <source media="(max-width: 720px)" src="/tour/importar-historial-movil.webm" type="video/webm" />
+              <source media="(max-width: 720px)" src="/tour/importar-historial-movil.mp4" type="video/mp4" />
               <source src="/tour/importar-historial.webm" type="video/webm" />
               <source src="/tour/importar-historial.mp4" type="video/mp4" />
             </video>
@@ -580,6 +602,10 @@
       });
     })();
     // Con movimiento reducido el vídeo no arranca solo: se puede reproducir con los controles.
+    // <video> no admite póster por tamaño de pantalla: en móvil se pone el vertical.
+    if (window.matchMedia('(max-width: 720px)').matches) {
+      document.querySelectorAll('video[poster]').forEach(function (v) { v.poster = v.poster.replace('-poster.jpg', '-movil-poster.jpg'); });
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
     }
