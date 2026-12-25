@@ -8,13 +8,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/" />
-    <image:image><image:loc>https://capibara6.com/tour/inicio.jpg</image:loc></image:image>
     <image:image><image:loc>https://capibara6.com/tour/respuesta-plan.jpg</image:loc></image:image>
-    <image:image><image:loc>https://capibara6.com/tour/herramientas.jpg</image:loc></image:image>
-    <image:image><image:loc>https://capibara6.com/tour/integraciones.jpg</image:loc></image:image>
     <image:image><image:loc>https://capibara6.com/tour/tareas.jpg</image:loc></image:image>
-    <image:image><image:loc>https://capibara6.com/tour/pregunta.jpg</image:loc></image:image>
-    <image:image><image:loc>https://capibara6.com/tour/movil-tareas.jpg</image:loc></image:image>
+    <image:image><image:loc>https://capibara6.com/tour/integraciones.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://capibara6.com/en/</loc>
@@ -22,13 +18,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://capibara6.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://capibara6.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capibara6.com/" />
-    <image:image><image:loc>https://capibara6.com/tour/inicio.jpg</image:loc></image:image>
     <image:image><image:loc>https://capibara6.com/tour/respuesta-plan.jpg</image:loc></image:image>
-    <image:image><image:loc>https://capibara6.com/tour/herramientas.jpg</image:loc></image:image>
-    <image:image><image:loc>https://capibara6.com/tour/integraciones.jpg</image:loc></image:image>
     <image:image><image:loc>https://capibara6.com/tour/tareas.jpg</image:loc></image:image>
-    <image:image><image:loc>https://capibara6.com/tour/pregunta.jpg</image:loc></image:image>
-    <image:image><image:loc>https://capibara6.com/tour/movil-tareas.jpg</image:loc></image:image>
+    <image:image><image:loc>https://capibara6.com/tour/integraciones.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://capibara6.com/agentes-ia/</loc>
