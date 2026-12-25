@@ -104,7 +104,7 @@ ${head.join('\n')}
 <meta property="og:description" content="${esc(answer)}">
 <meta property="og:type" content="${isArticle?'article':'website'}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon-512.png"><link rel="stylesheet" href="/styles.css?v=15e727b8"><link rel="stylesheet" href="/guides.css">${isArticle?'<link rel="stylesheet" href="/recovery.css">':''}
+<link rel="icon" href="/icon-512.png"><link rel="stylesheet" href="/styles.css?v=4d347daa"><link rel="stylesheet" href="/guides.css">${isArticle?'<link rel="stylesheet" href="/recovery.css">':''}
 <script type="application/ld+json">${JSON.stringify(graph,null,2)}</script>
 </head><body><main class="guide">
 <header><a href="${home}"><img width="38" height="38" src="/icon-512.png" alt=""> Capibara6</a>

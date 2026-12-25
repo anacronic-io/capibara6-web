@@ -9,7 +9,7 @@
 .guide video{width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#111827}
 .guide .note{font-size:1rem;color:#b9bfce;border-left:3px solid #14b8a6;padding-left:16px;margin:26px 0}
 .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px 24px}
-.guide-links a{border-bottom:1px solid #343443;color:#c7d2fe;padding:16px 0;text-decoration:none}
+.guide-links a{border-bottom:1px solid #343443;color:#e4e4e7;padding:16px 0;text-decoration:none}
 .guide-links a::after{content:' ↗';color:#5eead4}
 .guide-links a:hover,.guide header a:hover{color:#5eead4;text-decoration:underline}
 .guide-menu{padding:10px 0 36px}
