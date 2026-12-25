@@ -162,7 +162,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="/guides.css" />
-  <link rel="stylesheet" href="/styles.css?v=4d347daa" />
+  <link rel="stylesheet" href="/styles.css?v=ab7cf433" />
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -196,6 +196,7 @@
     </div>
   </aside>
 
+  <!-- Iconos: Lucide (licencia ISC), los mismos de la app. -->
   <main id="main">
     <section class="hero" id="top">
       <div class="container hero-grid">
@@ -227,17 +228,10 @@
       <div class="container stats">
         <div><strong>118</strong><span data-i18n="stats.tools">herramientas</span></div>
         <div><strong>30+</strong><span data-i18n="stats.integrations">integraciones</span></div>
-        <div><strong>1</strong><span data-i18n="stats.workspace">espacio aislado por usuario</span></div>
-        <div><strong>3</strong><span data-i18n="stats.deploy">formas de desplegarlo</span></div>
+        <div><strong>0</strong><span data-i18n="stats.offline">datos fuera de tu red en on-premise sin conexión</span></div>
       </div>
     </section>
 
-    <nav class="container guide-menu" id="guias"><!-- guides:start --><h2>Cómo gestiona Capibara6 varias IA</h2><div class="guide-links"><a href="/orquestacion-ia/">Orquestación de modelos de IA</a>
-<a href="/automatizacion-ia/">Automatización y recuperación de tareas</a>
-<a href="/epistemic/">Epistemic y la evaluación de fuentes</a>
-<a href="/memoria-ia/">Memoria de IA bajo tu control</a>
-<a href="/importar-historial/">Importar el historial de ChatGPT</a>
-<a href="/agentes-ia/">Agentes de IA en paralelo</a></div><!-- guides:end --></nav>
     <section class="section" id="como-funciona">
       <div class="container">
         <h2 data-i18n="how.title">Cómo funciona</h2>
@@ -259,13 +253,6 @@
             <p data-i18n="how.s3.d">Lo que ves sale del resultado real de cada herramienta. Si algo falla o no es posible, te lo dice en lugar de fingir.</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section tour" id="recorrido">
-      <div class="container">
-        <h2 data-i18n="tour.title">Así es por dentro</h2>
-        <p class="section-lead" data-i18n="tour.lead">Un recorrido por la aplicación: qué ves al entrar, cómo te enseña lo que ha hecho, dónde está cada herramienta y cómo trabaja en varias cosas a la vez.</p>
         <figure class="demo">
           <video class="demo-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1200"
                  poster="/tour/demo-poster.jpg" aria-label="Capibara6 en acción: dos peticiones en paralelo con su progreso, la respuesta y el plan verificable" data-i18n-aria="tour.demo.alt">
@@ -276,25 +263,14 @@
           </video>
           <figcaption data-i18n="tour.demo.caption">En 18 segundos: pides un informe y un resumen a la vez, ves avanzar cada uno paso a paso y abres el plan para comprobar qué se hizo.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="section tour" id="recorrido">
+      <div class="container">
+        <h2 data-i18n="tour.title">Así es por dentro</h2>
+        <p class="section-lead" data-i18n="tour.lead">Qué ves cuando responde, cuando trabaja en varias cosas a la vez y cuando conectas tus cuentas.</p>
         <article class="tour-item">
-          <a class="tour-shot" href="/tour/inicio.jpg" target="_blank" rel="noopener" aria-label="Pantalla inicial de Capibara6 con tareas sugeridas">
-            <picture>
-              <source media="(max-width: 720px)" srcset="/tour/inicio-movil.jpg" width="1170" height="1800" />
-              <img src="/tour/inicio.jpg" alt="Pantalla inicial de Capibara6 con tareas sugeridas" data-i18n-alt="tour.start.alt" width="2880" height="1800" loading="lazy" decoding="async" />
-            </picture>
-          </a>
-          <div class="tour-text">
-            <span class="tour-step">01</span>
-            <h3 data-i18n="tour.start.t">Empieza con una tarea, no con una página en blanco</h3>
-            <p data-i18n="tour.start.d">Al entrar ves tareas reales listas para usar: correo, WhatsApp, CRM, facturas, informes y paneles. Pulsa una y el mensaje se rellena; solo cambias lo que va entre corchetes.</p>
-            <ul class="tour-points">
-              <li data-i18n="tour.start.p1">Tareas de ejemplo para cada área de tu empresa</li>
-              <li data-i18n="tour.start.p2">Tus herramientas conectadas, siempre a la vista</li>
-              <li data-i18n="tour.start.p3">Escribe con tus palabras o dicta por voz</li>
-            </ul>
-          </div>
-        </article>
-        <article class="tour-item reverse">
           <a class="tour-shot" href="/tour/respuesta-plan.jpg" target="_blank" rel="noopener" aria-label="Respuesta de Capibara6 con su plan verificable desplegado">
             <picture>
               <source media="(max-width: 720px)" srcset="/tour/respuesta-plan-movil.jpg" width="1170" height="1800" />
@@ -302,7 +278,6 @@
             </picture>
           </a>
           <div class="tour-text">
-            <span class="tour-step">02</span>
             <h3 data-i18n="tour.plan.t">Cada respuesta enseña lo que ha hecho</h3>
             <p data-i18n="tour.plan.d">Capibara6 no se limita a contestar. Abre el plan y verás cada paso: la herramienta que usó, con qué datos y cuánto tardó. Si algo falla, te lo dice.</p>
             <ul class="tour-points">
@@ -312,41 +287,7 @@
             </ul>
           </div>
         </article>
-        <article class="tour-item">
-          <a class="tour-shot" href="/tour/herramientas.jpg" target="_blank" rel="noopener" aria-label="Menú Herramientas de Capibara6">
-            <picture>
-              <source media="(max-width: 720px)" srcset="/tour/herramientas-movil.jpg" width="1170" height="1800" />
-              <img src="/tour/herramientas.jpg" alt="Menú Herramientas de Capibara6" data-i18n-alt="tour.tools.alt" width="2880" height="1800" loading="lazy" decoding="async" />
-            </picture>
-          </a>
-          <div class="tour-text">
-            <span class="tour-step">03</span>
-            <h3 data-i18n="tour.tools.t">Todas las herramientas, en un solo menú</h3>
-            <p data-i18n="tour.tools.d">El botón Herramientas reúne todo lo que puedes hacer, con nombre y una frase de explicación: WhatsApp, equipos de agentes, comparar modelos, buscar en tus documentos, automatizaciones y código.</p>
-            <ul class="tour-points">
-              <li data-i18n="tour.tools.p1">Interruptores para el modo enjambre y la búsqueda en documentos</li>
-              <li data-i18n="tour.tools.p2">Exporta o empieza de nuevo una conversación</li>
-            </ul>
-          </div>
-        </article>
         <article class="tour-item reverse">
-          <a class="tour-shot" href="/tour/integraciones.jpg" target="_blank" rel="noopener" aria-label="Panel de integraciones de Capibara6">
-            <picture>
-              <source media="(max-width: 720px)" srcset="/tour/integraciones-movil.jpg" width="1170" height="1800" />
-              <img src="/tour/integraciones.jpg" alt="Panel de integraciones de Capibara6" data-i18n-alt="tour.integrations.alt" width="2880" height="1800" loading="lazy" decoding="async" />
-            </picture>
-          </a>
-          <div class="tour-text">
-            <span class="tour-step">04</span>
-            <h3 data-i18n="tour.integrations.t">Conecta tu empresa en minutos</h3>
-            <p data-i18n="tour.integrations.d">La barra lateral te dice qué está conectado y qué no. Pulsa Conectar y añade Google Workspace, tu CRM, WhatsApp, Odoo con VeriFactu o Mautic desde un único panel.</p>
-            <ul class="tour-points">
-              <li data-i18n="tour.integrations.p1">Cada usuario conecta sus propias cuentas</li>
-              <li data-i18n="tour.integrations.p2">Equipos de agentes y estado del sistema siempre a mano</li>
-            </ul>
-          </div>
-        </article>
-        <article class="tour-item">
           <a class="tour-shot" href="/tour/tareas.jpg" target="_blank" rel="noopener" aria-label="Varias peticiones en marcha a la vez, con su progreso y el panel Tareas">
             <picture>
               <source media="(max-width: 720px)" srcset="/tour/tareas-movil.jpg" width="1170" height="1800" />
@@ -354,82 +295,32 @@
             </picture>
           </a>
           <div class="tour-text">
-            <span class="tour-step">05</span>
             <h3 data-i18n="tour.jobs.t">Pide varias cosas a la vez, sin esperar</h3>
-            <p data-i18n="tour.jobs.d">Cada petición se convierte en una tarea que avanza por su cuenta. El cuadro de texto queda libre al momento y cada respuesta muestra cuánto le falta y qué está haciendo. En el panel Tareas tienes todo a la vista: chats, equipos de agentes y ejecuciones de código.</p>
+            <p data-i18n="tour.jobs.d">Cada petición se convierte en una tarea que avanza por su cuenta, y el cuadro de texto queda libre al momento. El panel Tareas lo reúne todo: chats, equipos de agentes y ejecuciones de código.</p>
             <ul class="tour-points">
               <li data-i18n="tour.jobs.p1">Porcentaje y paso en curso de cada tarea, en directo</li>
-              <li data-i18n="tour.jobs.p2">Prioridad para ordenar tus tareas en cola, y cancelar cuando quieras</li>
-              <li data-i18n="tour.jobs.p3">Los pasos independientes de un plan se hacen en paralelo</li>
-              <li data-i18n="tour.jobs.p4">Tus tareas solo las ves tú; nunca se mezclan con las de otros usuarios</li>
+              <li data-i18n="tour.jobs.p2">Si algo depende de una tarea en marcha, te pregunta si esperar o hacerlo ya</li>
+              <li data-i18n="tour.jobs.p3">Prioriza o cancela, también desde el móvil</li>
             </ul>
           </div>
         </article>
-        <article class="tour-item reverse">
-          <a class="tour-shot" href="/tour/pregunta.jpg" target="_blank" rel="noopener" aria-label="Capibara6 pregunta si esperar a una tarea en curso o hacerlo ya">
+        <article class="tour-item">
+          <a class="tour-shot" href="/tour/integraciones.jpg" target="_blank" rel="noopener" aria-label="Panel de integraciones de Capibara6">
             <picture>
-              <source media="(max-width: 720px)" srcset="/tour/pregunta-movil.jpg" width="1170" height="1800" />
-              <img src="/tour/pregunta.jpg" alt="Capibara6 pregunta si esperar a una tarea en curso o hacerlo ya" data-i18n-alt="tour.ask.alt" width="2880" height="1800" loading="lazy" decoding="async" />
+              <source media="(max-width: 720px)" srcset="/tour/integraciones-movil.jpg" width="1170" height="1800" />
+              <img src="/tour/integraciones.jpg" alt="Panel de integraciones de Capibara6" data-i18n-alt="tour.integrations.alt" width="2880" height="1800" loading="lazy" decoding="async" />
             </picture>
           </a>
           <div class="tour-text">
-            <span class="tour-step">06</span>
-            <h3 data-i18n="tour.ask.t">Te pregunta antes de adelantarse</h3>
-            <p data-i18n="tour.ask.d">Si lo que pides parece depender de algo que aún está en marcha, Capibara6 no lo adivina: te pregunta si esperar a que termine para usar su resultado o hacerlo ya por separado.</p>
+            <h3 data-i18n="tour.integrations.t">Conecta tu empresa en minutos</h3>
+            <p data-i18n="tour.integrations.d">La barra lateral te dice qué está conectado y qué no. Pulsa Conectar y añade Google Workspace, tu CRM, WhatsApp, Odoo con VeriFactu o Mautic desde un único panel.</p>
             <ul class="tour-points">
-              <li data-i18n="tour.ask.p1">"Esperar a que termine" usa el resultado de la tarea anterior</li>
-              <li data-i18n="tour.ask.p2">"Hacerlo ya" lo lanza en paralelo</li>
-              <li data-i18n="tour.ask.p3">Las acciones con efecto, como un envío o una factura, nunca se cortan a medias</li>
+              <li data-i18n="tour.integrations.p1">Cada usuario conecta sus propias cuentas</li>
+              <li data-i18n="tour.integrations.p2">Todas las herramientas, en un solo menú con su explicación</li>
             </ul>
           </div>
         </article>
-        <article class="tour-item phone">
-          <a class="tour-shot" href="/tour/movil-tareas.jpg" target="_blank" rel="noopener" aria-label="Panel de Tareas de Capibara6 en un teléfono móvil">
-            <img src="/tour/movil-tareas.jpg" alt="Panel de Tareas de Capibara6 en un teléfono móvil" data-i18n-alt="tour.mobile.alt" width="1170" height="1992" loading="lazy" decoding="async" />
-          </a>
-          <div class="tour-text">
-            <span class="tour-step">07</span>
-            <h3 data-i18n="tour.mobile.t">También en el móvil</h3>
-            <p data-i18n="tour.mobile.d">La misma experiencia en el teléfono: tareas sugeridas, herramientas y respuestas verificables. El botón de Tareas de la cabecera te dice cuántas tienes en marcha y abre el panel completo.</p>
-            <ul class="tour-points">
-              <li data-i18n="tour.mobile.p1">Mismas herramientas que en el escritorio</li>
-              <li data-i18n="tour.mobile.p2">Sigue, prioriza o cancela tus tareas desde el teléfono</li>
-            </ul>
-          </div>
-        </article>
-        <p class="tour-note" data-i18n="tour.note">Capturas de la aplicación con datos de ejemplo.</p>
-      </div>
-    </section>
-
-    <section class="section alt">
-      <div class="container">
-        <h2 data-i18n="pillars.title">Qué hace diferente a Capibara6</h2>
-        <div class="grid-3">
-          <article class="card"><div class="icon" aria-hidden="true">🧭</div><h3 data-i18n="p1.t">Respuestas ancladas a la realidad</h3><p data-i18n="p1.d">Cada respuesta lleva un plan con sus pasos y resultados. Puedes preguntar "¿por qué hiciste eso?" y obtener la explicación.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🔐</div><h3 data-i18n="p2.t">Un espacio aislado por usuario</h3><p data-i18n="p2.d">Base de conocimiento, automatizaciones, ERP, credenciales, documentos y memoria propios. Nada pasa de un usuario a otro.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🧠</div><h3 data-i18n="p3.t">Aprende cómo trabajas</h3><p data-i18n="p3.d">Recuerda tus preferencias entre sesiones con una memoria auditable, y descarta todo lo que parezca una contraseña o una clave.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🔁</div><h3 data-i18n="p4.t">Sin depender de un proveedor</h3><p data-i18n="p4.d">Funciona con varios modelos de IA, en la nube o locales, y cambia de uno a otro automáticamente si alguno falla.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">📊</div><h3 data-i18n="p5.t">Paneles en lenguaje natural</h3><p data-i18n="p5.d">"Pon mi bandeja de WhatsApp arriba" crea un panel en vivo conectado a una herramienta real.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">📄</div><h3 data-i18n="p6.t">Todo lo que crea, a mano</h3><p data-i18n="p6.d">Gráficos, PDFs, documentos y audios se guardan y se encuentran después preguntando en lenguaje natural.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="casos">
-      <div class="container">
-        <h2 data-i18n="uses.title">Para cada equipo de tu empresa</h2>
-        <div class="grid-4">
-          <article class="card use"><h3 data-i18n="u1.t">Ventas</h3><p data-i18n="u1.d">Registra contactos y oportunidades en el CRM, prepara seguimientos y responde a clientes por WhatsApp.</p></article>
-          <article class="card use"><h3 data-i18n="u2.t">Administración</h3><p data-i18n="u2.d">Emite facturas con VeriFactu desde Odoo y genera los documentos que necesitas en PDF o Word.</p></article>
-          <article class="card use"><h3 data-i18n="u3.t">Marketing</h3><p data-i18n="u3.d">Lanza campañas en Mautic, automatiza tareas con flujos de n8n y crea landings, paneles y prototipos con tu marca en Capibara6 Design.</p></article>
-          <article class="card use"><h3 data-i18n="u4.t">Dirección</h3><p data-i18n="u4.d">Paneles en vivo, informes con gráficos y respuestas sobre tus propios documentos.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="importar">
-      <div class="container">
-        <article class="tour-item int-import">
+        <article class="tour-item reverse" id="importar">
           <div class="tour-shot">
             <video autoplay muted loop playsinline preload="metadata" width="1920" height="1200"
                    poster="/tour/importar-historial-poster.jpg" aria-label="Importar el historial de ChatGPT desde Integraciones: vista previa, preferencias detectadas e importación" data-i18n-aria="tour.import.alt">
@@ -449,21 +340,58 @@
             </ul>
           </div>
         </article>
+        <p class="tour-note" data-i18n="tour.note">Capturas de la aplicación con datos de ejemplo.</p>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <h2 data-i18n="pillars.title">Qué hace diferente a Capibara6</h2>
+        <div class="features">
+          <article class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+            <div><h3 data-i18n="p2.t">Un espacio aislado por usuario</h3><p data-i18n="p2.d">Base de conocimiento, automatizaciones, ERP, credenciales, documentos y memoria propios. Nada pasa de un usuario a otro.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+            <div><h3 data-i18n="p3.t">Aprende cómo trabajas</h3><p data-i18n="p3.d">Recuerda tus preferencias entre sesiones con una memoria auditable, y descarta todo lo que parezca una contraseña o una clave.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+            <div><h3 data-i18n="p4.t">Sin depender de un proveedor</h3><p data-i18n="p4.d">Funciona con varios modelos de IA, en la nube o locales, y cambia de uno a otro automáticamente si alguno falla.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <div><h3 data-i18n="p5.t">Paneles en lenguaje natural</h3><p data-i18n="p5.d">"Pon mi bandeja de WhatsApp arriba" crea un panel en vivo conectado a una herramienta real.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="casos">
+      <div class="container">
+        <h2 data-i18n="uses.title">Para cada equipo de tu empresa</h2>
+        <dl class="uses">
+          <div><dt data-i18n="u1.t">Ventas</dt><dd data-i18n="u1.d">Registra contactos y oportunidades en el CRM, prepara seguimientos y responde a clientes por WhatsApp.</dd></div>
+          <div><dt data-i18n="u2.t">Administración</dt><dd data-i18n="u2.d">Emite facturas con VeriFactu desde Odoo y genera los documentos que necesitas en PDF o Word.</dd></div>
+          <div><dt data-i18n="u3.t">Marketing</dt><dd data-i18n="u3.d">Lanza campañas en Mautic, automatiza tareas con flujos de n8n y crea landings, paneles y prototipos con tu marca en Capibara6 Design.</dd></div>
+          <div><dt data-i18n="u4.t">Dirección</dt><dd data-i18n="u4.d">Paneles en vivo, informes con gráficos y respuestas sobre tus propios documentos.</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="section alt" id="integraciones">
       <div class="container">
         <h2 data-i18n="int.title">Conectado a las herramientas que ya usas</h2>
-        <div class="grid-4 integrations">
-          <div class="card"><h3>Google Workspace</h3><p data-i18n="i1">Gmail, Calendar, Drive, Docs y Sheets</p></div>
-          <div class="card"><h3>WhatsApp</h3><p data-i18n="i2">Mensajes, archivos y notas de voz</p></div>
-          <div class="card"><h3>Twenty CRM</h3><p data-i18n="i3">Contactos, oportunidades y pipeline</p></div>
-          <div class="card"><h3>Odoo + VeriFactu</h3><p data-i18n="i4">ERP y facturación electrónica (AEAT)</p></div>
-          <div class="card"><h3>Mautic</h3><p data-i18n="i5">Campañas de marketing</p></div>
-          <div class="card"><h3>n8n</h3><p data-i18n="i6">Automatización de flujos</p></div>
-          <div class="card"><h3 data-i18n="i7.t">Web, código y GitHub</h3><p data-i18n="i7">Búsqueda web, código aislado y cambios en GitHub por PR</p></div>
-          <div class="card"><h3>MCP</h3><p data-i18n="i8">Conecta cualquier servidor Model Context Protocol</p></div>
+        <div class="integrations">
+          <div><h3>Google Workspace</h3><p data-i18n="i1">Gmail, Calendar, Drive, Docs y Sheets</p></div>
+          <div><h3>WhatsApp</h3><p data-i18n="i2">Mensajes, archivos y notas de voz</p></div>
+          <div><h3>Twenty CRM</h3><p data-i18n="i3">Contactos, oportunidades y pipeline</p></div>
+          <div><h3>Odoo + VeriFactu</h3><p data-i18n="i4">ERP y facturación electrónica (AEAT)</p></div>
+          <div><h3>Mautic</h3><p data-i18n="i5">Campañas de marketing</p></div>
+          <div><h3>n8n</h3><p data-i18n="i6">Automatización de flujos</p></div>
+          <div><h3 data-i18n="i7.t">Web, código y GitHub</h3><p data-i18n="i7">Búsqueda web, código aislado y cambios en GitHub por PR</p></div>
+          <div><h3>MCP</h3><p data-i18n="i8">Conecta cualquier servidor Model Context Protocol</p></div>
         </div>
       </div>
     </section>
@@ -472,25 +400,29 @@
       <div class="container">
         <h2 data-i18n="dep.title">Despliégalo como prefieras</h2>
         <div class="grid-3">
-          <article class="card"><div class="icon" aria-hidden="true">☁️</div><h3>SaaS</h3><p data-i18n="d1">Gestionado en la nube con modelos comerciales rápidos. Sin instalar nada.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🏢</div><h3 data-i18n="d2.t">On-premise sin conexión</h3><p data-i18n="d2">En tu propio servidor con modelos open source locales. Ningún dato sale de tu red.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🔀</div><h3 data-i18n="d3.t">Híbrido</h3><p data-i18n="d3">Modelos locales más los proveedores en la nube que autorices. Cada conexión saliente está declarada y puede requerir aprobación.</p></article>
+          <article class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><h3>SaaS</h3><p data-i18n="d1">Gestionado en la nube con modelos comerciales rápidos. Sin instalar nada.</p></article>
+          <article class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg><h3 data-i18n="d2.t">On-premise sin conexión</h3><p data-i18n="d2">En tu propio servidor con modelos open source locales. Ningún dato sale de tu red.</p></article>
+          <article class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="17" r="3"/><path d="M4.2 15.1A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.2"/><path d="m15.7 18.4-.9-.3"/><path d="m9.2 15.9-.9-.3"/><path d="m10.6 20.7.3-.9"/><path d="m13.1 14.2.3-.9"/><path d="m13.6 20.7-.4-1"/><path d="m10.8 14.3-.4-1"/><path d="m8.3 18.6 1-.4"/><path d="m14.7 15.8 1-.4"/></svg><h3 data-i18n="d3.t">Híbrido</h3><p data-i18n="d3">Modelos locales más los proveedores en la nube que autorices. Cada conexión saliente está declarada y puede requerir aprobación.</p></article>
+        </div>
+        <div class="security" id="seguridad">
+          <h2 data-i18n="sec.title">Seguridad por defecto</h2>
+          <ul class="checks">
+            <li data-i18n="sec1">Las herramientas solo usan las credenciales de cada usuario</li>
+            <li data-i18n="sec2">Enlaces personales y con caducidad para los archivos generados</li>
+            <li data-i18n="sec3">Autenticación que falla cerrada y revocación de sesiones</li>
+            <li data-i18n="sec4">Control de red que registra o bloquea cada conexión saliente</li>
+            <li data-i18n="sec5">Exportación de tus datos compatible con el Data Transfer Project</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="seguridad">
-      <div class="container">
-        <h2 data-i18n="sec.title">Seguridad por defecto</h2>
-        <ul class="checks">
-          <li data-i18n="sec1">Las herramientas solo usan las credenciales de cada usuario</li>
-          <li data-i18n="sec2">Enlaces personales y con caducidad para los archivos generados</li>
-          <li data-i18n="sec3">Autenticación que falla cerrada y revocación de sesiones</li>
-          <li data-i18n="sec4">Control de red que registra o bloquea cada conexión saliente</li>
-          <li data-i18n="sec5">Exportación de tus datos compatible con el Data Transfer Project</li>
-        </ul>
-      </div>
-    </section>
+    <nav class="container guide-menu" id="guias"><!-- guides:start --><h2>Cómo gestiona Capibara6 varias IA</h2><div class="guide-links"><a href="/orquestacion-ia/">Orquestación de modelos de IA</a>
+<a href="/automatizacion-ia/">Automatización y recuperación de tareas</a>
+<a href="/epistemic/">Epistemic y la evaluación de fuentes</a>
+<a href="/memoria-ia/">Memoria de IA bajo tu control</a>
+<a href="/importar-historial/">Importar el historial de ChatGPT</a>
+<a href="/agentes-ia/">Agentes de IA en paralelo</a></div><!-- guides:end --></nav>
 
     <section class="section" id="acceso">
       <div class="container">
