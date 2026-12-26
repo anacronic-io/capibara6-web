@@ -226,8 +226,8 @@
       </div>
 
       <div class="container stats">
-        <div><strong>118</strong><span data-i18n="stats.tools">herramientas</span></div>
-        <div><strong>30+</strong><span data-i18n="stats.integrations">integraciones</span></div>
+        <div><strong>149</strong><span data-i18n="stats.tools">herramientas</span></div>
+        <div><strong>30</strong><span data-i18n="stats.integrations">integraciones</span></div>
         <div><strong>0</strong><span data-i18n="stats.offline">datos fuera de tu red en on-premise sin conexión</span></div>
       </div>
     </section>
@@ -305,18 +305,22 @@
           </div>
         </article>
         <article class="tour-item">
-          <a class="tour-shot" href="/tour/integraciones.jpg" target="_blank" rel="noopener" aria-label="Panel de integraciones de Capibara6">
-            <picture>
-              <source media="(max-width: 720px)" srcset="/tour/integraciones-movil.jpg" width="1170" height="1800" />
-              <img src="/tour/integraciones.jpg" alt="Panel de integraciones de Capibara6" data-i18n-alt="tour.integrations.alt" width="2880" height="1800" loading="lazy" decoding="async" />
-            </picture>
-          </a>
+          <div class="tour-shot">
+            <video autoplay muted loop playsinline preload="metadata" width="1920" height="1200"
+                   poster="/tour/integraciones-poster.jpg" aria-label="Panel de integraciones de Capibara6: se recorre la lista y se conecta Holded con su clave" data-i18n-aria="tour.integrations.alt">
+              <source media="(max-width: 720px)" src="/tour/integraciones-movil.webm" type="video/webm" />
+              <source media="(max-width: 720px)" src="/tour/integraciones-movil.mp4" type="video/mp4" />
+              <source src="/tour/integraciones.webm" type="video/webm" />
+              <source src="/tour/integraciones.mp4" type="video/mp4" />
+            </video>
+          </div>
           <div class="tour-text">
             <h3 data-i18n="tour.integrations.t">Conecta tu empresa en minutos</h3>
-            <p data-i18n="tour.integrations.d">La barra lateral te dice qué está conectado y qué no. Pulsa Conectar y añade Gmail, Google Drive, WhatsApp o GitHub desde un único panel.</p>
+            <p data-i18n="tour.integrations.d">La barra lateral te dice qué está conectado y qué no. Pulsa Conectar y añade Google Workspace, WhatsApp, GitHub, Holded, Stripe, HubSpot, Notion, tu tienda online o tu base de datos desde un único panel.</p>
             <ul class="tour-points">
               <li data-i18n="tour.integrations.p1">Cada usuario conecta sus propias cuentas</li>
-              <li data-i18n="tour.integrations.p2">Todas las herramientas, en un solo menú con su explicación</li>
+              <li data-i18n="tour.integrations.p2">La clave se comprueba antes de guardarla</li>
+              <li data-i18n="tour.integrations.p3">Holded, Stripe, HubSpot, Notion, Jira, Brevo y las tiendas, en solo lectura: consulta tus datos sin cambiarlos</li>
             </ul>
           </div>
         </article>
@@ -340,7 +344,7 @@
             </ul>
           </div>
         </article>
-        <p class="tour-note" data-i18n="tour.note">Capturas de la aplicación con datos de ejemplo. Los nombres y logos son marcas de sus titulares; Gmail, Google Calendar y Google Drive son marcas de Google LLC.</p>
+        <p class="tour-note" data-i18n="tour.note">Capturas de la aplicación con datos de ejemplo. Los nombres y logos son marcas de sus titulares; Gmail, Google Calendar y Google Drive son marcas de Google LLC. Outlook, OneDrive y Teams son marcas de Microsoft.</p>
       </div>
     </section>
 
@@ -391,6 +395,12 @@
           <div><h3>Mautic</h3><p data-i18n="i5">Campañas de marketing</p></div>
           <div><h3>n8n</h3><p data-i18n="i6">Automatización de flujos</p></div>
           <div><h3 data-i18n="i7.t">Web, código y GitHub</h3><p data-i18n="i7">Búsqueda web, código aislado y cambios en GitHub por PR</p></div>
+          <div><h3 data-i18n="i9.t">Holded y Stripe</h3><p data-i18n="i9">Facturas, gastos, cobros y suscripciones</p></div>
+          <div><h3 data-i18n="i10.t">WooCommerce y PrestaShop</h3><p data-i18n="i10">Pedidos, productos, stock y clientes</p></div>
+          <div><h3 data-i18n="i11.t">HubSpot, Notion, Jira y Brevo</h3><p data-i18n="i11">Ventas, documentos, incidencias y campañas</p></div>
+          <div><h3>Microsoft 365</h3><p data-i18n="i12">Outlook, OneDrive y Teams, cuando lo activa tu administrador</p></div>
+          <div><h3 data-i18n="i13.t">Bases de datos</h3><p data-i18n="i13">PostgreSQL, MySQL y SQL Server, en directo</p></div>
+          <div><h3 data-i18n="i14.t">Slack y Telegram</h3><p data-i18n="i14">Avisos de tus equipos de agentes</p></div>
           <div><h3>MCP</h3><p data-i18n="i8">Conecta cualquier servidor Model Context Protocol</p></div>
         </div>
       </div>
