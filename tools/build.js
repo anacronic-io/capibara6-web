@@ -179,7 +179,7 @@ if (bad.length) throw new Error(`texto en español en /en/: ${[...new Set(bad)].
 write('en/index.html', enHtml);
 
 // ── Sitemap ────────────────────────────────────────────────────────────────
-const lastmod = '2026-12-25';
+const lastmod = '2026-12-26';
 const images = [...es.matchAll(/<img src="(\/tour\/[^"]+)"[^>]*alt="([^"]*)"/g)];
 const alt = (lang) => ['es', 'en'].map((l) =>
   `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${meta[l].path}" />`).join('\n')
